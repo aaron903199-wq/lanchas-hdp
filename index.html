@@ -101,7 +101,7 @@ footer a{color:#8fa9bf}
 .fimg{background:#dfeef8;border-radius:14px;height:300px;overflow:hidden;margin-bottom:18px}
 .fimg img{width:100%;height:100%;object-fit:cover;display:block}
 .sheet h3{font-size:32px;margin:12px 0 8px}
-.desc{color:var(--mut);line-height:1.6}
+.desc{color:var(--mut);line-height:1.6;white-space:pre-line}
 .sheet dl{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
 .sheet dt{color:var(--mut)}
 .sheet dd{font-weight:600}
@@ -252,7 +252,7 @@ footer a{color:#8fa9bf}
   </div>
 </section>
 
-<footer>© Lanchas HDP · Datos y precios de ejemplo, reemplázalos por los reales. · <a href="#admin">Acceso administrador</a></footer>
+<footer>© Lanchas HDP · <a href="#admin">Acceso administrador</a></footer>
 
 <div class="modal" id="ficha" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -277,6 +277,13 @@ footer a{color:#8fa9bf}
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => Number(n || 0).toLocaleString('es-CL', {style:'currency', currency:'CLP'});
+
+/* Agrega la unidad si el valor es solo un número (ej: "3.00" → "3.00 m") */
+const unidad = (v, u) => {
+  const s = String(v ?? '').trim();
+  if (!s) return '';
+  return /^[\d.,]+$/.test(s) ? `${s} ${u}` : s;
+};
 
 /* ====== CONFIGURACIÓN SUPABASE: pega aquí tus datos ====== */
 const SUPABASE_URL = 'https://awxtfeihivwymjbjqcsz.supabase.co';
@@ -360,7 +367,7 @@ function renderCatalogo() {
       <div class="body">
         <span class="tag">${esc(p.uso)}</span>
         <h3>${esc(p.nombre)}</h3>
-        <p>${esc(p.eslora)} · ${esc(p.motor)} · ${esc(p.capacidad)}</p>
+        <p>${esc(unidad(p.eslora, 'm'))} · ${esc(p.motor)} · ${esc(unidad(p.capacidad, 'personas'))}</p>
         <div class="precio">${p.precio ? money(p.precio) : 'Consultar'}</div>
       </div>
     </article>`).join('') || '<p class="empty">No hay lanchas en esta categoría todavía.</p>';
@@ -374,15 +381,15 @@ function abrirFicha(id) {
     <h3>${esc(p.nombre)}</h3>
     <p class="desc">${esc(p.desc)}</p>
     <dl>
-      <dt>Eslora</dt><dd>${esc(p.eslora)}</dd>
+      <dt>Eslora</dt><dd>${esc(unidad(p.eslora, 'm'))}</dd>
       <dt>Motor sugerido</dt><dd>${esc(p.motor)}</dd>
-      <dt>Capacidad</dt><dd>${esc(p.capacidad)}</dd>
-      <dt>Peso aprox.</dt><dd>${esc(p.peso || 'Consultar')}</dd>
+      <dt>Capacidad</dt><dd>${esc(unidad(p.capacidad, 'personas'))}</dd>
+      <dt>Peso aprox.</dt><dd>${esc(unidad(p.peso, 'kg') || 'Consultar')}</dd>
       <dt>Material</dt><dd>Polietileno de alta densidad (HDPE)</dd>
     </dl>
     <div class="precio big">${p.precio ? money(p.precio) : 'Consultar'}</div>
     <div class="mact"><button class="btn p" data-cot="${esc(p.id)}">Pedir cotización</button></div>
-    <p class="note">Datos de ejemplo. Reemplázalos por las especificaciones reales.</p>`;
+    `;
   abrirModal('ficha');
 }
 
