@@ -26,6 +26,7 @@ h3{font-weight:900}
 .btn.s{background:transparent;color:#fff;border:1px solid #3d6d93}
 .btn.sm{padding:10px 16px;font-size:14px}
 .btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.6;cursor:wait}
 .empty{color:var(--mut);margin-top:24px}
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:14px;background:linear-gradient(#e6f3fb,#c9e3f3);padding:10px}
 
@@ -65,9 +66,10 @@ h3{font-weight:900}
 .precio.big{font-size:30px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--sea);background:#e0f2fb;padding:5px 10px;border-radius:999px}
 
-/* PANEL DE CARGA */
+/* PANEL DE ADMINISTRACIÓN */
 .panel{background:var(--deep);color:#fff}
 .panel .lead{color:#bcd6ea}
+.adm-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px}
 .pgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:36px;align-items:start}
 .pcol{display:grid;gap:24px}
 .fl{display:grid;gap:12px;background:#0b2d4d;border:1px solid #1d4a70;border-radius:18px;padding:24px}
@@ -79,6 +81,7 @@ input[type=file]{padding:10px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
 .msg{min-height:22px;color:var(--sun);font-weight:600;font-size:14px}
 .arow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1d4a70;color:#cfe3f3;font-size:14px}
+.arow small{color:#8fa9bf}
 .alist h4{color:var(--teal);margin:24px 0 6px;font-size:13px;letter-spacing:.15em;text-transform:uppercase}
 
 /* CONTACTO */
@@ -88,6 +91,7 @@ form.ct input,form.ct textarea{background:#fff;color:var(--ink);border:1px solid
 .btn-main{background:var(--sea);color:#fff;border:0;padding:15px 26px;border-radius:10px;font-weight:800;cursor:pointer;justify-self:start;font:inherit}
 #okC{color:var(--sea);font-weight:600;min-height:24px}
 footer{padding:30px 5vw;background:var(--deep);color:#8fa9bf;font-size:13px}
+footer a{color:#8fa9bf}
 
 /* MODALES */
 .modal{position:fixed;inset:0;background:rgba(3,14,26,.7);display:none;align-items:center;justify-content:center;z-index:70;padding:20px}
@@ -119,7 +123,7 @@ footer{padding:30px 5vw;background:var(--deep);color:#8fa9bf;font-size:13px}
 <nav>
   <div class="logo">LANCHAS <span>HDP</span></div>
   <div class="links">
-    <a href="#galeria">Galería</a><a href="#catalogo">Catálogo</a><a href="#panel">Cargar</a><a href="#contacto">Contacto</a>
+    <a href="#galeria">Galería</a><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a>
   </div>
 </nav>
 
@@ -160,78 +164,95 @@ footer{padding:30px 5vw;background:var(--deep);color:#8fa9bf;font-size:13px}
   <div class="grid" id="grid"></div>
 </section>
 
-<section id="panel" class="sec panel">
-  <div class="label">03 · Panel de carga</div>
-  <h2>Sube tus lanchas y fotos</h2>
-  <p class="lead">Lo que subas aparece en la galería y el catálogo. Se guarda en este navegador.</p>
-
-  <div class="pgrid">
-    <form class="fl" id="fProd">
-      <h3>Nueva lancha</h3>
-      <label>Nombre del modelo *
-        <input name="nombre" required placeholder="Ej: Puerto Carmen 6.0"/>
-      </label>
-      <div class="row2">
-        <label>Uso
-          <select name="uso">
-            <option>Pesca</option><option>Rescate</option><option>Transporte</option><option>Recreación</option>
-          </select>
-        </label>
-        <label>Precio de referencia (USD)
-          <input name="precio" type="number" min="0" step="1" placeholder="Ej: 5200"/>
-        </label>
-      </div>
-      <div class="row2">
-        <label>Eslora<input name="eslora" placeholder="Ej: 6,0 m"/></label>
-        <label>Motor sugerido<input name="motor" placeholder="Ej: 60 HP"/></label>
-      </div>
-      <div class="row2">
-        <label>Capacidad<input name="capacidad" placeholder="Ej: 6 personas"/></label>
-        <label>Peso aprox.<input name="peso" placeholder="Ej: 520 kg"/></label>
-      </div>
-      <label>Descripción
-        <textarea name="desc" rows="3" placeholder="Para qué sirve, qué la hace especial..."></textarea>
-      </label>
-      <label>Foto de la lancha
-        <input name="foto" type="file" accept="image/*"/>
-      </label>
-      <button class="btn p sm" type="submit" style="justify-self:start">Agregar al catálogo</button>
-      <div class="msg" id="msgP"></div>
-    </form>
-
-    <div class="pcol">
-      <form class="fl" id="fGal">
-        <h3>Subir fotos a la galería</h3>
-        <label>Título (opcional)<input name="titulo" placeholder="Ej: Pesca en la bahía"/></label>
-        <label>Fotos *<input name="fotos" type="file" accept="image/*" multiple required/></label>
-        <button class="btn p sm" type="submit" style="justify-self:start">Subir fotos</button>
-        <div class="msg" id="msgG"></div>
-      </form>
-    </div>
-  </div>
-
-  <div class="alist">
-    <h4>Lanchas cargadas</h4>
-    <div id="adminProd"></div>
-    <h4>Fotos cargadas</h4>
-    <div id="adminMed"></div>
-  </div>
-</section>
-
 <section id="contacto" class="sec contacto">
-  <div class="label">04 · Contacto</div>
+  <div class="label">03 · Contacto</div>
   <h2>Pide tu cotización</h2>
   <form class="ct" id="formC">
-    <input required placeholder="Nombre o empresa"/>
-    <input required type="email" placeholder="Correo electrónico"/>
-    <input placeholder="Teléfono / WhatsApp"/>
-    <textarea id="msgC" rows="4" placeholder="¿Qué lancha necesitas y para qué uso?"></textarea>
+    <input name="nombre" required placeholder="Nombre o empresa"/>
+    <input name="email" required type="email" placeholder="Correo electrónico"/>
+    <input name="telefono" placeholder="Teléfono / WhatsApp"/>
+    <textarea id="msgC" name="mensaje" rows="4" placeholder="¿Qué lancha necesitas y para qué uso?"></textarea>
     <button class="btn-main" type="submit">Enviar solicitud</button>
     <div id="okC"></div>
   </form>
 </section>
 
-<footer>© Lanchas HDP · Datos y precios de ejemplo, reemplázalos por los reales.</footer>
+<!-- ADMINISTRACIÓN: oculta para visitantes; se abre con #admin -->
+<section id="admin" class="sec panel" hidden>
+  <div class="label">Administración</div>
+  <h2>Panel de carga</h2>
+
+  <form class="fl" id="fLogin" style="max-width:480px;margin-top:30px">
+    <h3>Inicia sesión</h3>
+    <label>Correo<input name="email" type="email" required/></label>
+    <label>Contraseña<input name="password" type="password" required/></label>
+    <button class="btn p sm" type="submit" style="justify-self:start">Entrar</button>
+    <div class="msg" id="msgL"></div>
+  </form>
+
+  <div id="adminArea" hidden>
+    <div class="adm-top">
+      <p class="lead" style="margin-top:0">Lo que subas aparece en la galería y el catálogo para todos los visitantes.</p>
+      <button class="btn s sm" id="btnSalir" type="button">Cerrar sesión</button>
+    </div>
+
+    <div class="pgrid">
+      <form class="fl" id="fProd">
+        <h3>Nueva lancha</h3>
+        <label>Nombre del modelo *
+          <input name="nombre" required placeholder="Ej: Puerto Carmen 6.0"/>
+        </label>
+        <div class="row2">
+          <label>Uso
+            <select name="uso">
+              <option>Pesca</option><option>Rescate</option><option>Transporte</option><option>Recreación</option>
+            </select>
+          </label>
+          <label>Precio de referencia (USD)
+            <input name="precio" type="number" min="0" step="1" placeholder="Ej: 5200"/>
+          </label>
+        </div>
+        <div class="row2">
+          <label>Eslora<input name="eslora" placeholder="Ej: 6,0 m"/></label>
+          <label>Motor sugerido<input name="motor" placeholder="Ej: 60 HP"/></label>
+        </div>
+        <div class="row2">
+          <label>Capacidad<input name="capacidad" placeholder="Ej: 6 personas"/></label>
+          <label>Peso aprox.<input name="peso" placeholder="Ej: 520 kg"/></label>
+        </div>
+        <label>Descripción
+          <textarea name="desc" rows="3" placeholder="Para qué sirve, qué la hace especial..."></textarea>
+        </label>
+        <label>Foto de la lancha
+          <input name="foto" type="file" accept="image/*"/>
+        </label>
+        <button class="btn p sm" type="submit" style="justify-self:start">Agregar al catálogo</button>
+        <div class="msg" id="msgP"></div>
+      </form>
+
+      <div class="pcol">
+        <form class="fl" id="fGal">
+          <h3>Subir fotos a la galería</h3>
+          <label>Título (opcional)<input name="titulo" placeholder="Ej: Pesca en la bahía"/></label>
+          <label>Fotos *<input name="fotos" type="file" accept="image/*" multiple required/></label>
+          <button class="btn p sm" type="submit" style="justify-self:start">Subir fotos</button>
+          <div class="msg" id="msgG"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="alist">
+      <h4>Lanchas cargadas</h4>
+      <div id="adminProd"></div>
+      <h4>Fotos de la galería</h4>
+      <div id="adminMed"></div>
+      <h4>Solicitudes de cotización</h4>
+      <div id="adminCot"></div>
+    </div>
+  </div>
+</section>
+
+<footer>© Lanchas HDP · Datos y precios de ejemplo, reemplázalos por los reales. · <a href="#admin">Acceso administrador</a></footer>
 
 <div class="modal" id="ficha" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -249,70 +270,33 @@ footer{padding:30px 5vw;background:var(--deep);color:#8fa9bf;font-size:13px}
 
 <div id="toast"></div>
 
+<!-- Supabase (cliente oficial) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
 <script>
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => Number(n || 0).toLocaleString('en-US', {style:'currency', currency:'USD'});
 
+/* ====== CONFIGURACIÓN SUPABASE ====== */
+const SUPABASE_URL = 'https://awxtfeihivwymjbjqcsz.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_2RaUJvY7_KaLaRWzPEQLVw_Dm3qNVcN';
+/* ==================================== */
+
+const configurado = !SUPABASE_URL.startsWith('PEGA') && !SUPABASE_ANON_KEY.startsWith('PEGA');
+const sb = configurado && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
 const USOS = ['Pesca','Rescate','Transporte','Recreación'];
-const KP = 'hdp-lanchas-productos', KM = 'hdp-lanchas-medios';
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
-const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+let productos = [];
+let medios = [];
+let filtro = 'Todas';
 
-const SEED = [
-  {id:'p1', nombre:'Puerto Carmen 6.0', uso:'Pesca', precio:4800, eslora:'6,0 m', motor:'60 HP', capacidad:'6 personas', peso:'520 kg', desc:'Casco de HDPE con fondo reforzado para pesca en bahía y ríos.', key:null},
-  {id:'p2', nombre:'Rescate Roja 5.2', uso:'Rescate', precio:3900, eslora:'5,2 m', motor:'40 HP', capacidad:'5 personas', peso:'430 kg', desc:'Casco liviano, alta estabilidad y buen comportamiento en oleaje.', key:null},
-  {id:'p3', nombre:'Carga Naranja 7.5', uso:'Transporte', precio:7600, eslora:'7,5 m', motor:'90 HP', capacidad:'8 personas / 900 kg', peso:'780 kg', desc:'Transporte de personas y carga ligera entre muelles, islas y plantas acuícolas.', key:null},
-  {id:'p4', nombre:'Costera 4.5', uso:'Recreación', precio:2900, eslora:'4,5 m', motor:'25 HP', capacidad:'4 personas', peso:'320 kg', desc:'Ideal para paseos y turismo local. Color personalizable por pedido.', key:null}
-];
+const urlFoto = path => (sb && path) ? sb.storage.from('fotos').getPublicUrl(path).data.publicUrl : '';
+const imgOrPh = (url, alt) => url
+  ? `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy"/>`
+  : `<div class="ph">Foto pendiente</div>`;
 
-let productos = load(KP, null) || SEED.map(p => ({...p}));
-let medios = load(KM, []).filter(m => m.tipo === 'img');
-save(KP, productos);
-save(KM, medios);
-
-/* Fotos guardadas en IndexedDB */
-let dbP = null;
-function db() {
-  return dbP ??= new Promise((res, rej) => {
-    const r = indexedDB.open('hdp-lanchas-archivos', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('f');
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
-}
-async function tx(mode, fn) {
-  const d = await db();
-  return new Promise((res, rej) => {
-    const t = d.transaction('f', mode);
-    const req = fn(t.objectStore('f'));
-    t.oncomplete = () => res(req.result);
-    t.onerror = () => rej(t.error);
-  });
-}
-const guardarArchivo = (key, blob) => tx('readwrite', s => s.put(blob, key));
-const borrarArchivo = key => tx('readwrite', s => s.delete(key));
-const cache = {};
-async function urlDe(key) {
-  if (!key) return '';
-  if (!cache[key]) {
-    const b = await tx('readonly', s => s.get(key));
-    if (!b) return '';
-    cache[key] = URL.createObjectURL(b);
-  }
-  return cache[key];
-}
-async function hidratar(raiz = document) {
-  for (const el of raiz.querySelectorAll('[data-key]')) {
-    try { const u = await urlDe(el.dataset.key); if (u) el.src = u; } catch (e) {}
-  }
-  for (const el of raiz.querySelectorAll('[data-bg]')) {
-    try { const u = await urlDe(el.dataset.bg); if (u) el.style.backgroundImage = `url("${u}")`; } catch (e) {}
-  }
-}
-const imgOrPh = (key, alt) => key ? `<img data-key="${esc(key)}" alt="${esc(alt)}"/>` : `<div class="ph">Foto pendiente</div>`;
-
-/* Reduce el tamaño de la foto antes de guardar */
+/* Reduce el tamaño de la foto antes de subirla */
 function reducirImagen(file) {
   return new Promise((res, rej) => {
     const img = new Image();
@@ -338,41 +322,41 @@ async function prepararFoto(file) {
 let tt;
 function toast(t) {
   const el = $('#toast'); el.textContent = t; el.classList.add('show');
-  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1800);
+  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2200);
 }
 function msg(sel, t) { $(sel).textContent = t; setTimeout(() => { $(sel).textContent = ''; }, 4000); }
 const abrirModal = id => $('#' + id).classList.add('open');
 const cerrarModal = id => $('#' + id).classList.remove('open');
 
-/* INICIO */
+/* ====== RENDER ====== */
 function renderHero() {
-  const fuente = medios[0]?.key || productos.find(p => p.key)?.key;
-  $('#heroMedia').innerHTML = fuente
-    ? `<div class="hero-photo" data-bg="${esc(fuente)}"></div>`
-    : `<div class="hero-photo">Aquí irá tu foto principal.<br>Súbela en "Panel de carga".</div>`;
-  hidratar($('#heroMedia'));
+  const foto = medios[0]?.url || productos.find(p => p.foto)?.foto;
+  $('#heroMedia').innerHTML = foto
+    ? `<div class="hero-photo" style="background-image:url('${esc(foto)}')"></div>`
+    : `<div class="hero-photo">Aquí irá tu foto principal.<br>Súbela desde el panel de administración.</div>`;
 }
 
-/* GALERÍA */
 function renderGaleria() {
   $('#gal').innerHTML = medios.map(m => `
-    <figure class="gi" data-lb="${esc(m.key)}"><img data-key="${esc(m.key)}" alt="${esc(m.titulo)}"/>
+    <figure class="gi" data-lb="${esc(m.url)}"><img src="${esc(m.url)}" alt="${esc(m.titulo)}" loading="lazy"/>
     <figcaption>${esc(m.titulo)}</figcaption></figure>`).join('')
     || '<p class="empty">Aún no hay fotos en la galería.</p>';
-  hidratar($('#gal'));
 }
 
-/* CATÁLOGO */
-let filtro = 'Todas';
 function renderChips() {
   $('#chips').innerHTML = ['Todas', ...USOS].map(c =>
     `<button class="chip ${c === filtro ? 'on' : ''}" data-f="${esc(c)}">${esc(c)}</button>`).join('');
 }
+
 function renderCatalogo() {
+  if (!sb) {
+    $('#grid').innerHTML = '<p class="empty">Conecta Supabase en index.html (SUPABASE_URL y SUPABASE_ANON_KEY) para mostrar el catálogo.</p>';
+    return;
+  }
   const items = productos.filter(p => filtro === 'Todas' || p.uso === filtro);
   $('#grid').innerHTML = items.map(p => `
     <article class="card" data-id="${esc(p.id)}" tabindex="0">
-      <div class="img">${imgOrPh(p.key, p.nombre)}</div>
+      <div class="img">${imgOrPh(p.foto, p.nombre)}</div>
       <div class="body">
         <span class="tag">${esc(p.uso)}</span>
         <h3>${esc(p.nombre)}</h3>
@@ -380,12 +364,12 @@ function renderCatalogo() {
         <div class="precio">${p.precio ? money(p.precio) : 'Consultar'}</div>
       </div>
     </article>`).join('') || '<p class="empty">No hay lanchas en esta categoría todavía.</p>';
-  hidratar($('#grid'));
 }
+
 function abrirFicha(id) {
   const p = productos.find(x => x.id === id); if (!p) return;
   $('#fichaBody').innerHTML = `
-    <div class="fimg">${imgOrPh(p.key, p.nombre)}</div>
+    <div class="fimg">${imgOrPh(p.foto, p.nombre)}</div>
     <span class="tag">${esc(p.uso)}</span>
     <h3>${esc(p.nombre)}</h3>
     <p class="desc">${esc(p.desc)}</p>
@@ -399,60 +383,182 @@ function abrirFicha(id) {
     <div class="precio big">${p.precio ? money(p.precio) : 'Consultar'}</div>
     <div class="mact"><button class="btn p" data-cot="${esc(p.id)}">Pedir cotización</button></div>
     <p class="note">Datos de ejemplo. Reemplázalos por las especificaciones reales.</p>`;
-  hidratar($('#fichaBody'));
   abrirModal('ficha');
 }
 
-/* Panel: lancha */
-$('#fProd').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target, el = f.elements;
-  const v = n => el[n].value.trim();
-  const file = el.foto.files[0];
-  const id = 'p' + Date.now();
-  let key = null;
-  try {
-    if (file) { key = 'prod-' + id; await guardarArchivo(key, await prepararFoto(file)); }
-  } catch (err) { key = null; }
-  productos.push({
-    id, nombre: v('nombre'), uso: el.uso.value, precio: Number(v('precio')) || 0,
-    eslora: v('eslora'), motor: v('motor'), capacidad: v('capacidad'), peso: v('peso'),
-    desc: v('desc'), key
-  });
-  save(KP, productos);
-  f.reset();
+function renderAdmin() {
+  $('#adminProd').innerHTML = productos.map(p => `
+    <div class="arow"><span>${esc(p.nombre)} · ${p.precio ? money(p.precio) : 'Consultar'}</span><button class="btn s sm" data-del-p="${esc(p.id)}">Quitar</button></div>`).join('')
+    || '<p class="empty">No hay lanchas cargadas.</p>';
+  $('#adminMed').innerHTML = medios.map(m => `
+    <div class="arow"><span>Foto · ${esc(m.titulo)}</span><button class="btn s sm" data-del-m="${esc(m.id)}">Quitar</button></div>`).join('')
+    || '<p class="empty">No hay fotos en la galería.</p>';
+}
+
+function renderAll() {
+  renderHero();
+  renderGaleria();
+  renderChips();
+  renderCatalogo();
+  renderAdmin();
+}
+
+/* ====== DATOS (Supabase) ====== */
+async function cargarTodo() {
+  if (!sb) { renderAll(); return; }
+  const [p, m] = await Promise.all([
+    sb.from('lanchas').select('*').order('created_at', {ascending: true}),
+    sb.from('fotos_galeria').select('*').order('created_at', {ascending: false})
+  ]);
+  if (p.error || m.error) { toast('No se pudo cargar el contenido. Revisa la conexión.'); return; }
+  productos = p.data.map(x => ({
+    id: x.id, nombre: x.nombre, uso: x.uso || 'Pesca', precio: Number(x.precio) || 0,
+    eslora: x.eslora || '', motor: x.motor || '', capacidad: x.capacidad || '', peso: x.peso || '',
+    desc: x.descripcion || '', fotoPath: x.foto_path, foto: urlFoto(x.foto_path)
+  }));
+  medios = m.data.map(x => ({
+    id: x.id, titulo: x.titulo || 'Foto', fotoPath: x.foto_path, url: urlFoto(x.foto_path)
+  }));
   renderAll();
-  msg('#msgP', '¡Listo! La lancha ya está en el catálogo.');
+}
+
+async function subirFoto(carpeta, file) {
+  if (!sb) throw new Error('Supabase no está configurado');
+  const blob = await prepararFoto(file);
+  const ruta = `${carpeta}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+  const { error } = await sb.storage.from('fotos').upload(ruta, blob, {
+    contentType: blob.type || 'image/jpeg', cacheControl: '3600'
+  });
+  if (error) throw error;
+  return ruta;
+}
+
+async function borrar(tabla, id, path) {
+  if (!confirm('¿Quitar este elemento? No se puede deshacer.')) return;
+  const { error } = await sb.from(tabla).delete().eq('id', id);
+  if (error) return toast('No se pudo quitar: ' + error.message);
+  if (path) await sb.storage.from('fotos').remove([path]);
+  await cargarTodo();
+  toast('Quitado');
+}
+
+async function cargarCotizaciones() {
+  if (!sb) return;
+  const { data, error } = await sb.from('cotizaciones').select('*').order('created_at', {ascending: false}).limit(50);
+  $('#adminCot').innerHTML = error
+    ? '<p class="empty">No se pudieron cargar las solicitudes.</p>'
+    : (data.map(c => `
+        <div class="arow"><span><b>${esc(c.nombre)}</b> · ${esc(c.email)} · ${esc(c.telefono || '')}<br><small>${esc(c.mensaje || '')}</small></span></div>`).join('')
+      || '<p class="empty">Aún no hay solicitudes.</p>');
+}
+
+/* ====== SESIÓN DE ADMINISTRADOR ====== */
+async function initAuth() {
+  if (!sb) return;
+  const { data } = await sb.auth.getSession();
+  pintarSesion(data.session);
+  sb.auth.onAuthStateChange((_evento, s) => setTimeout(() => pintarSesion(s), 0));
+}
+function pintarSesion(s) {
+  $('#fLogin').hidden = !!s;
+  $('#adminArea').hidden = !s;
+  if (s) { renderAdmin(); cargarCotizaciones(); }
+}
+function revisarHash() {
+  if (location.hash === '#admin') {
+    $('#admin').hidden = false;
+    $('#admin').scrollIntoView();
+  }
+}
+
+$('#fLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!sb) return msg('#msgL', 'Primero conecta Supabase en index.html.');
+  const el = e.target.elements;
+  const { error } = await sb.auth.signInWithPassword({
+    email: el.email.value.trim(), password: el.password.value
+  });
+  if (error) return msg('#msgL', 'Correo o contraseña incorrectos.');
+  e.target.reset();
 });
 
-/* Panel: fotos a la galería */
+$('#btnSalir').addEventListener('click', async () => {
+  await sb.auth.signOut();
+  toast('Sesión cerrada');
+});
+
+/* Panel: agregar lancha */
+$('#fProd').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, el = f.elements, v = n => el[n].value.trim();
+  const btn = f.querySelector('button'); btn.disabled = true;
+  try {
+    let fotoPath = null;
+    const file = el.foto.files[0];
+    if (file) fotoPath = await subirFoto('lanchas', file);
+    const { error } = await sb.from('lanchas').insert({
+      nombre: v('nombre'), uso: el.uso.value, precio: Number(v('precio')) || 0,
+      eslora: v('eslora'), motor: v('motor'), capacidad: v('capacidad'), peso: v('peso'),
+      descripcion: v('desc'), foto_path: fotoPath
+    });
+    if (error) throw error;
+    f.reset();
+    await cargarTodo();
+    msg('#msgP', '¡Listo! La lancha ya está en el catálogo.');
+  } catch (err) {
+    msg('#msgP', 'No se pudo guardar: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Panel: subir fotos a la galería */
 $('#fGal').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target;
   const files = [...f.elements.fotos.files];
   const titulo = f.elements.titulo.value.trim();
-  for (const file of files) {
-    const id = 'm' + Date.now() + Math.random().toString(36).slice(2, 7);
-    await guardarArchivo(id, await prepararFoto(file));
-    medios.push({id, tipo: 'img', key: id, titulo: titulo || file.name.replace(/\.[^.]+$/, '')});
+  const btn = f.querySelector('button'); btn.disabled = true;
+  let ok = 0;
+  try {
+    for (const file of files) {
+      const path = await subirFoto('galeria', file);
+      const { error } = await sb.from('fotos_galeria').insert({
+        titulo: titulo || file.name.replace(/\.[^.]+$/, ''), foto_path: path
+      });
+      if (error) throw error;
+      ok++;
+    }
+    f.reset();
+    await cargarTodo();
+    msg('#msgG', `${ok} foto(s) subida(s) a la galería.`);
+  } catch (err) {
+    await cargarTodo();
+    msg('#msgG', `Se subieron ${ok}. Error: ${err.message || err}`);
+  } finally {
+    btn.disabled = false;
   }
-  save(KM, medios);
-  f.reset();
-  renderAll();
-  msg('#msgG', `${files.length} foto(s) subida(s) a la galería.`);
 });
 
-function renderAdmin() {
-  $('#adminProd').innerHTML = productos.map(p => `
-    <div class="arow"><span>${esc(p.nombre)} · ${p.precio ? money(p.precio) : 'Consultar'}</span><button class="btn s sm" data-del-p="${esc(p.id)}">Quitar</button></div>`).join('')
-    || '<p class="empty">No hay lanchas.</p>';
-  $('#adminMed').innerHTML = medios.map(m => `
-    <div class="arow"><span>Foto · ${esc(m.titulo)}</span><button class="btn s sm" data-del-m="${esc(m.id)}">Quitar</button></div>`).join('')
-    || '<p class="empty">No hay fotos.</p>';
-}
+/* Contacto: guarda la solicitud en Supabase */
+$('#formC').addEventListener('submit', async e => {
+  e.preventDefault();
+  const el = e.target.elements;
+  if (!sb) { $('#okC').textContent = 'Formulario no disponible por ahora. Intenta más tarde.'; return; }
+  const { error } = await sb.from('cotizaciones').insert({
+    nombre: el.nombre.value.trim(),
+    email: el.email.value.trim(),
+    telefono: el.telefono.value.trim(),
+    mensaje: el.mensaje.value.trim()
+  });
+  $('#okC').textContent = error
+    ? 'No se pudo enviar. Intenta de nuevo.'
+    : '¡Gracias! Te contactaremos en menos de 24 horas.';
+  if (!error) e.target.reset();
+});
 
-/* EVENTOS */
-document.addEventListener('click', e => {
+/* ====== EVENTOS ====== */
+document.addEventListener('click', async e => {
   const t = e.target;
   if (t.classList.contains('modal')) return cerrarModal(t.id);
 
@@ -467,45 +573,32 @@ document.addEventListener('click', e => {
     return;
   }
   const gi = t.closest('[data-lb]');
-  if (gi) { urlDe(gi.dataset.lb).then(u => { $('#lbImg').src = u; abrirModal('lb'); }); return; }
-  const card = t.closest('.card'); if (card) return abrirFicha(card.dataset.id);
-
+  if (gi) { $('#lbImg').src = gi.dataset.lb; abrirModal('lb'); return; }
   const dp = t.closest('[data-del-p]');
-  if (dp && confirm('¿Quitar esta lancha del catálogo?')) {
+  if (dp) {
     const p = productos.find(x => x.id === dp.dataset.delP);
-    productos = productos.filter(x => x.id !== dp.dataset.delP);
-    if (p?.key) borrarArchivo(p.key).catch(() => {});
-    save(KP, productos); renderAll();
-    return;
+    return borrar('lanchas', dp.dataset.delP, p?.fotoPath);
   }
   const dm = t.closest('[data-del-m]');
-  if (dm && confirm('¿Quitar esta foto?')) {
+  if (dm) {
     const m = medios.find(x => x.id === dm.dataset.delM);
-    medios = medios.filter(x => x.id !== dm.dataset.delM);
-    if (m) borrarArchivo(m.key).catch(() => {});
-    save(KM, medios); renderAll();
+    return borrar('fotos_galeria', dm.dataset.delM, m?.fotoPath);
   }
+  const card = t.closest('.card'); if (card) return abrirFicha(card.dataset.id);
 });
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') ['ficha','lb'].forEach(cerrarModal);
   if (e.key === 'Enter' && e.target.classList?.contains('card')) abrirFicha(e.target.dataset.id);
 });
 
-/* Contacto (demo) */
-$('#formC').addEventListener('submit', e => {
-  e.preventDefault();
-  $('#okC').textContent = '¡Gracias! Te contactaremos en menos de 24 horas.';
-  e.target.reset();
-});
+window.addEventListener('hashchange', revisarHash);
 
-function renderAll() {
-  renderHero();
-  renderGaleria();
-  renderChips();
-  renderCatalogo();
-  renderAdmin();
-}
+/* ====== ARRANQUE ====== */
 renderAll();
+cargarTodo();
+initAuth();
+revisarHash();
 </script>
 </body>
 </html>
