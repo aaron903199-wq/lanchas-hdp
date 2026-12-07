@@ -208,8 +208,8 @@ footer a{color:#8fa9bf}
               <option>Pesca</option><option>Rescate</option><option>Transporte</option><option>Recreación</option>
             </select>
           </label>
-          <label>Precio de referencia (USD)
-            <input name="precio" type="number" min="0" step="1" placeholder="Ej: 5200"/>
+          <label>Precio de referencia (CLP)
+            <input name="precio" type="number" min="0" step="1" placeholder="Ej: 5200000"/>
           </label>
         </div>
         <div class="row2">
@@ -276,12 +276,12 @@ footer a{color:#8fa9bf}
 <script>
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = n => Number(n || 0).toLocaleString('en-US', {style:'currency', currency:'USD'});
+const money = n => Number(n || 0).toLocaleString('es-CL', {style:'currency', currency:'CLP'});
 
-/* ====== CONFIGURACIÓN SUPABASE ====== */
+/* ====== CONFIGURACIÓN SUPABASE: pega aquí tus datos ====== */
 const SUPABASE_URL = 'https://awxtfeihivwymjbjqcsz.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_2RaUJvY7_KaLaRWzPEQLVw_Dm3qNVcN';
-/* ==================================== */
+/* ======================================================== */
 
 const configurado = !SUPABASE_URL.startsWith('PEGA') && !SUPABASE_ANON_KEY.startsWith('PEGA');
 const sb = configurado && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
