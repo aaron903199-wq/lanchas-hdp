@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Lanchas HDP · Galería y catálogo</title>
+<title>LANCHAS HDP Y OTROS ELEMENTOS · Galería y catálogo</title>
 <style>
 :root{--deep:#06213a;--sea:#0b4a78;--teal:#19c3c7;--sun:#ffb547;--ink:#0a1a2a;--mut:#5d7388;--line:#d5e4f0;--bg:#f3f9fd;--red:#b3261e}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -121,7 +121,7 @@ footer a{color:#8fa9bf}
 <body>
 
 <nav>
-  <div class="logo">LANCHAS <span>HDP</span></div>
+  <div class="logo">LANCHAS <span>HDP</span> Y OTROS ELEMENTOS</div>
   <div class="links">
     <a href="#galeria">Galería</a><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a>
   </div>
@@ -129,9 +129,9 @@ footer a{color:#8fa9bf}
 
 <header class="hero">
   <div>
-    <div class="label">Náutica en polietileno de alta densidad · HDPE</div>
-    <h1>Lanchas<br><span>que no se oxidan</span></h1>
-    <p class="lead">Cascos de HDPE livianos, resistentes a golpes y al agua salada. Para pesca, rescate, transporte y recreación en ríos, bahías y lagos.</p>
+    <div class="label">Náutica y acuicultura en polietileno de alta densidad · HDPE</div>
+    <h1>LANCHAS HDP<br><span>Y OTROS ELEMENTOS</span></h1>
+    <p class="lead">Lanchas de HDPE livianas y resistentes al agua salada, además de anclas y materiales para salmonicultura y acuicultura. Para pesca, rescate, transporte y recreación en ríos, bahías y lagos.</p>
     <div class="btns">
       <a class="btn p" href="#catalogo">Ver catálogo</a>
       <a class="btn s" href="#galeria">Ver galería</a>
@@ -149,7 +149,7 @@ footer a{color:#8fa9bf}
 
 <section id="galeria" class="sec">
   <div class="label">01 · Galería</div>
-  <h2>Nuestras lanchas en acción</h2>
+  <h2>Nuestros productos en acción</h2>
   <div class="gal" id="gal"></div>
 </section>
 
@@ -157,7 +157,7 @@ footer a{color:#8fa9bf}
   <div class="head">
     <div>
       <div class="label">02 · Catálogo</div>
-      <h2>Elige tu lancha</h2>
+      <h2>Elige tu producto</h2>
     </div>
     <div class="chips" id="chips"></div>
   </div>
@@ -171,7 +171,7 @@ footer a{color:#8fa9bf}
     <input name="nombre" required placeholder="Nombre o empresa"/>
     <input name="email" required type="email" placeholder="Correo electrónico"/>
     <input name="telefono" placeholder="Teléfono / WhatsApp"/>
-    <textarea id="msgC" name="mensaje" rows="4" placeholder="¿Qué lancha necesitas y para qué uso?"></textarea>
+    <textarea id="msgC" name="mensaje" rows="4" placeholder="¿Qué producto necesitas y para qué uso?"></textarea>
     <button class="btn-main" type="submit">Enviar solicitud</button>
     <div id="okC"></div>
   </form>
@@ -198,14 +198,19 @@ footer a{color:#8fa9bf}
 
     <div class="pgrid">
       <form class="fl" id="fProd">
-        <h3>Nueva lancha</h3>
-        <label>Nombre del modelo *
+        <h3>Nuevo producto</h3>
+        <label>Categoría
+          <select name="categoria" id="selCat">
+            <option>Lanchas</option><option>Anclas</option><option>Salmonicultura</option><option>Acuicultura</option><option>Otros</option>
+          </select>
+        </label>
+        <label>Nombre *
           <input name="nombre" required placeholder="Ej: Puerto Carmen 6.0"/>
         </label>
         <div class="row2">
           <label>Uso
             <select name="uso">
-              <option>Pesca</option><option>Rescate</option><option>Transporte</option><option>Recreación</option>
+              <option>Pesca</option><option>Rescate</option><option>Transporte</option><option>Recreación</option><option>Fondeo</option><option>Salmonicultura</option><option>Acuicultura</option><option>Industrial</option>
             </select>
           </label>
           <label>Precio de referencia (CLP)
@@ -213,17 +218,17 @@ footer a{color:#8fa9bf}
           </label>
         </div>
         <div class="row2">
-          <label>Eslora<input name="eslora" placeholder="Ej: 6,0 m"/></label>
-          <label>Motor sugerido<input name="motor" placeholder="Ej: 60 HP"/></label>
+          <label><span id="lA">Eslora</span><input name="eslora" placeholder="Ej: 6,0 m"/></label>
+          <label><span id="lB">Motor sugerido</span><input name="motor" placeholder="Ej: 60 HP"/></label>
         </div>
         <div class="row2">
-          <label>Capacidad<input name="capacidad" placeholder="Ej: 6 personas"/></label>
-          <label>Peso aprox.<input name="peso" placeholder="Ej: 520 kg"/></label>
+          <label><span id="lC">Capacidad</span><input name="capacidad" placeholder="Ej: 6 personas"/></label>
+          <label><span id="lD">Peso aprox.</span><input name="peso" placeholder="Ej: 520 kg"/></label>
         </div>
         <label>Descripción
           <textarea name="desc" rows="3" placeholder="Para qué sirve, qué la hace especial..."></textarea>
         </label>
-        <label>Foto de la lancha
+        <label>Foto del producto
           <input name="foto" type="file" accept="image/*"/>
         </label>
         <button class="btn p sm" type="submit" style="justify-self:start">Agregar al catálogo</button>
@@ -242,7 +247,7 @@ footer a{color:#8fa9bf}
     </div>
 
     <div class="alist">
-      <h4>Lanchas cargadas</h4>
+      <h4>Productos cargados</h4>
       <div id="adminProd"></div>
       <h4>Fotos de la galería</h4>
       <div id="adminMed"></div>
@@ -252,7 +257,7 @@ footer a{color:#8fa9bf}
   </div>
 </section>
 
-<footer>© Lanchas HDP · <a href="#admin">Acceso administrador</a></footer>
+<footer>© Lanchas HDP y otros elementos · <a href="#admin">Acceso administrador</a></footer>
 
 <div class="modal" id="ficha" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -293,10 +298,18 @@ const SUPABASE_ANON_KEY = 'sb_publishable_2RaUJvY7_KaLaRWzPEQLVw_Dm3qNVcN';
 const configurado = !SUPABASE_URL.startsWith('PEGA') && !SUPABASE_ANON_KEY.startsWith('PEGA');
 const sb = configurado && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-const USOS = ['Pesca','Rescate','Transporte','Recreación'];
+const CATS = ['Lanchas','Anclas','Salmonicultura','Acuicultura','Otros'];
+
+/* Etiquetas de los campos según la categoría (las columnas de la base de datos son las mismas) */
+const ETQ_LANCHA = {a:'Eslora', b:'Motor sugerido', c:'Capacidad', d:'Peso aprox.', ph:['Ej: 6,0 m','Ej: 60 HP','Ej: 6 personas','Ej: 520 kg']};
+const ETQ_OTRO = {a:'Medidas', b:'Material o tipo', c:'Capacidad / uso', d:'Peso aprox.', ph:['Ej: 1,2 m','Ej: HDPE de alta densidad','Ej: 500 kg de carga','Ej: 12 kg']};
+const esLancha = p => (p.categoria || 'Lanchas') === 'Lanchas';
+const etq = p => esLancha(p) ? ETQ_LANCHA : ETQ_OTRO;
+/* Agrega la unidad solo a lanchas */
+const dato = (p, campo, u) => (esLancha(p) && u) ? unidad(p[campo], u) : (p[campo] || '');
 let productos = [];
 let medios = [];
-let filtro = 'Todas';
+let filtro = 'Todos';
 
 const urlFoto = path => (sb && path) ? sb.storage.from('fotos').getPublicUrl(path).data.publicUrl : '';
 const imgOrPh = (url, alt) => url
@@ -351,7 +364,7 @@ function renderGaleria() {
 }
 
 function renderChips() {
-  $('#chips').innerHTML = ['Todas', ...USOS].map(c =>
+  $('#chips').innerHTML = ['Todos', ...CATS].map(c =>
     `<button class="chip ${c === filtro ? 'on' : ''}" data-f="${esc(c)}">${esc(c)}</button>`).join('');
 }
 
@@ -360,17 +373,17 @@ function renderCatalogo() {
     $('#grid').innerHTML = '<p class="empty">Conecta Supabase en index.html (SUPABASE_URL y SUPABASE_ANON_KEY) para mostrar el catálogo.</p>';
     return;
   }
-  const items = productos.filter(p => filtro === 'Todas' || p.uso === filtro);
+  const items = productos.filter(p => filtro === 'Todos' || p.categoria === filtro);
   $('#grid').innerHTML = items.map(p => `
     <article class="card" data-id="${esc(p.id)}" tabindex="0">
       <div class="img">${imgOrPh(p.foto, p.nombre)}</div>
       <div class="body">
         <span class="tag">${esc(p.uso)}</span>
         <h3>${esc(p.nombre)}</h3>
-        <p>${esc(unidad(p.eslora, 'm'))} · ${esc(p.motor)} · ${esc(unidad(p.capacidad, 'personas'))}</p>
+        <p>${esc([dato(p, 'eslora', 'm'), p.motor, dato(p, 'capacidad', 'personas')].filter(Boolean).join(' · '))}</p>
         <div class="precio">${p.precio ? money(p.precio) : 'Consultar'}</div>
       </div>
-    </article>`).join('') || '<p class="empty">No hay lanchas en esta categoría todavía.</p>';
+    </article>`).join('') || '<p class="empty">No hay productos en esta categoría todavía.</p>';
 }
 
 function abrirFicha(id) {
@@ -381,10 +394,10 @@ function abrirFicha(id) {
     <h3>${esc(p.nombre)}</h3>
     <p class="desc">${esc(p.desc)}</p>
     <dl>
-      <dt>Eslora</dt><dd>${esc(unidad(p.eslora, 'm'))}</dd>
-      <dt>Motor sugerido</dt><dd>${esc(p.motor)}</dd>
-      <dt>Capacidad</dt><dd>${esc(unidad(p.capacidad, 'personas'))}</dd>
-      <dt>Peso aprox.</dt><dd>${esc(unidad(p.peso, 'kg') || 'Consultar')}</dd>
+      <dt>${etq(p).a}</dt><dd>${esc(dato(p, 'eslora', 'm'))}</dd>
+      <dt>${etq(p).b}</dt><dd>${esc(p.motor)}</dd>
+      <dt>${etq(p).c}</dt><dd>${esc(dato(p, 'capacidad', 'personas'))}</dd>
+      <dt>${etq(p).d}</dt><dd>${esc(dato(p, 'peso', 'kg') || 'Consultar')}</dd>
       <dt>Material</dt><dd>Polietileno de alta densidad (HDPE)</dd>
     </dl>
     <div class="precio big">${p.precio ? money(p.precio) : 'Consultar'}</div>
@@ -419,7 +432,7 @@ async function cargarTodo() {
   ]);
   if (p.error || m.error) { toast('No se pudo cargar el contenido. Revisa la conexión.'); return; }
   productos = p.data.map(x => ({
-    id: x.id, nombre: x.nombre, uso: x.uso || 'Pesca', precio: Number(x.precio) || 0,
+    id: x.id, nombre: x.nombre, categoria: x.categoria || 'Lanchas', uso: x.uso || x.categoria || 'Lanchas', precio: Number(x.precio) || 0,
     eslora: x.eslora || '', motor: x.motor || '', capacidad: x.capacidad || '', peso: x.peso || '',
     desc: x.descripcion || '', fotoPath: x.foto_path, foto: urlFoto(x.foto_path)
   }));
@@ -504,14 +517,15 @@ $('#fProd').addEventListener('submit', async e => {
     const file = el.foto.files[0];
     if (file) fotoPath = await subirFoto('lanchas', file);
     const { error } = await sb.from('lanchas').insert({
-      nombre: v('nombre'), uso: el.uso.value, precio: Number(v('precio')) || 0,
+      categoria: el.categoria.value, nombre: v('nombre'), uso: el.uso.value || el.categoria.value, precio: Number(v('precio')) || 0,
       eslora: v('eslora'), motor: v('motor'), capacidad: v('capacidad'), peso: v('peso'),
       descripcion: v('desc'), foto_path: fotoPath
     });
     if (error) throw error;
     f.reset();
     await cargarTodo();
-    msg('#msgP', '¡Listo! La lancha ya está en el catálogo.');
+    aplicarCampos('Lanchas');
+    msg('#msgP', '¡Listo! El producto ya está en el catálogo.');
   } catch (err) {
     msg('#msgP', 'No se pudo guardar: ' + (err.message || err));
   } finally {
@@ -600,6 +614,22 @@ document.addEventListener('keydown', e => {
 });
 
 window.addEventListener('hashchange', revisarHash);
+
+$('#selCat').addEventListener('change', e => aplicarCampos(e.target.value));
+
+/* Cambia las etiquetas y placeholders del formulario según la categoría */
+function aplicarCampos(cat) {
+  const e = cat === 'Lanchas' ? ETQ_LANCHA : ETQ_OTRO;
+  $('#lA').textContent = e.a;
+  $('#lB').textContent = e.b;
+  $('#lC').textContent = e.c;
+  $('#lD').textContent = e.d;
+  const f = $('#fProd').elements;
+  f.eslora.placeholder = e.ph[0];
+  f.motor.placeholder = e.ph[1];
+  f.capacidad.placeholder = e.ph[2];
+  f.peso.placeholder = e.ph[3];
+}
 
 /* ====== ARRANQUE ====== */
 renderAll();
