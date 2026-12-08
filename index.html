@@ -93,6 +93,13 @@ form.ct input,form.ct textarea{background:#fff;color:var(--ink);border:1px solid
 footer{padding:30px 5vw;background:var(--deep);color:#8fa9bf;font-size:13px}
 footer a{color:#8fa9bf}
 
+.wa-flot{position:fixed;right:20px;bottom:20px;z-index:45;background:#25d366;color:#fff;padding:13px 20px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.25);font-size:15px}
+.wa-flot:hover{filter:brightness(1.07)}
+.contact-alt{margin-top:28px;display:grid;gap:12px;max-width:560px}
+.contact-alt p{color:var(--mut);font-size:14px}
+.btn-wa{display:inline-block;background:#25d366;color:#fff;padding:14px 24px;border-radius:10px;font-weight:800;text-decoration:none;text-align:center}
+.btn-bm{display:inline-block;background:transparent;color:var(--sea);border:1px solid var(--sea);padding:13px 24px;border-radius:10px;font-weight:800;text-decoration:none;text-align:center}
+
 /* MODALES */
 .modal{position:fixed;inset:0;background:rgba(3,14,26,.7);display:none;align-items:center;justify-content:center;z-index:70;padding:20px}
 .modal.open{display:flex}
@@ -175,6 +182,11 @@ footer a{color:#8fa9bf}
     <button class="btn-main" type="submit">Enviar solicitud</button>
     <div id="okC"></div>
   </form>
+  <div class="contact-alt">
+    <p>¿Prefieres hablar directo?</p>
+    <a class="btn-wa" href="https://wa.me/56945852433?text=Hola,%20quiero%20cotizar%20un%20producto%20de%20Lanchas%20HDP" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <a class="btn-bm" href="https://www.serviciosmaritimosbordemar.cl/" target="_blank" rel="noopener">Servicios Marítimos Bordemar · Sitio web</a>
+  </div>
 </section>
 
 <!-- ADMINISTRACIÓN: oculta para visitantes; se abre con #admin -->
@@ -257,7 +269,9 @@ footer a{color:#8fa9bf}
   </div>
 </section>
 
-<footer>© Lanchas HDP y otros elementos · <a href="#admin">Acceso administrador</a></footer>
+<footer>© Lanchas HDP y otros elementos · <a href="https://wa.me/56945852433" target="_blank" rel="noopener">WhatsApp +56 9 4585 2433</a> · <a href="https://www.serviciosmaritimosbordemar.cl/" target="_blank" rel="noopener">Servicios Marítimos Bordemar</a> · <a href="#admin">Acceso administrador</a></footer>
+
+<a class="wa-flot" href="https://wa.me/56945852433?text=Hola,%20quiero%20cotizar%20un%20producto%20de%20Lanchas%20HDP" target="_blank" rel="noopener">WhatsApp</a>
 
 <div class="modal" id="ficha" role="dialog" aria-modal="true">
   <div class="sheet">
