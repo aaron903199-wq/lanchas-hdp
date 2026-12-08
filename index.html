@@ -398,7 +398,6 @@ function abrirFicha(id) {
       <dt>${etq(p).b}</dt><dd>${esc(p.motor)}</dd>
       <dt>${etq(p).c}</dt><dd>${esc(dato(p, 'capacidad', 'personas'))}</dd>
       <dt>${etq(p).d}</dt><dd>${esc(dato(p, 'peso', 'kg') || 'Consultar')}</dd>
-      <dt>Material</dt><dd>Polietileno de alta densidad (HDPE)</dd>
     </dl>
     <div class="precio big">${p.precio ? money(p.precio) : 'Consultar'}</div>
     <div class="mact"><button class="btn p" data-cot="${esc(p.id)}">Pedir cotización</button></div>
