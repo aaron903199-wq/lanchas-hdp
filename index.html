@@ -100,6 +100,28 @@ footer a{color:#8fa9bf}
 .btn-wa{display:inline-block;background:#25d366;color:#fff;padding:14px 24px;border-radius:10px;font-weight:800;text-decoration:none;text-align:center}
 .btn-bm{display:inline-block;background:transparent;color:var(--sea);border:1px solid var(--sea);padding:13px 24px;border-radius:10px;font-weight:800;text-decoration:none;text-align:center}
 
+/* QUIÉNES SOMOS, PROYECTOS, PREGUNTAS, CONTACTO */
+.nos-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:36px;align-items:start}
+.nos-txt{color:var(--mut);font-size:17px;line-height:1.7;margin-bottom:16px}
+.nos-val{display:grid;gap:14px}
+.nos-val div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.nos-val b{display:block;color:var(--sea);font-size:16px;margin-bottom:4px}
+.nos-val span{color:var(--mut);font-size:14px;line-height:1.5}
+.proy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:36px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pimg{height:200px;background:linear-gradient(#e6f3fb,#c9e3f3)}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pbody{padding:18px 20px 22px}
+.pbody h3{font-size:20px;margin:8px 0 6px}
+.pbody p{color:var(--mut);font-size:14px;line-height:1.5}
+.faq{margin-top:36px;max-width:820px;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.faq summary{cursor:pointer;font-weight:800;font-size:16px;color:var(--ink)}
+.faq details p{color:var(--mut);margin-top:12px;line-height:1.6;font-size:15px}
+.ctc-info{margin-top:28px;display:grid;gap:8px;max-width:560px;color:var(--mut);font-size:15px}
+.ctc-info:empty{display:none}
+.ctc-info b{color:var(--ink)}
+
 /* MODALES */
 .modal{position:fixed;inset:0;background:rgba(3,14,26,.7);display:none;align-items:center;justify-content:center;z-index:70;padding:20px}
 .modal.open{display:flex}
@@ -121,7 +143,7 @@ footer a{color:#8fa9bf}
 @media (max-width:800px){
   nav .links a{display:none}
   .hero{grid-template-columns:1fr;padding-top:120px}
-  .pgrid,.row2{grid-template-columns:1fr}
+  .pgrid,.row2,.nos-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -130,7 +152,7 @@ footer a{color:#8fa9bf}
 <nav>
   <div class="logo">LANCHAS <span>HDP</span> Y OTROS ELEMENTOS</div>
   <div class="links">
-    <a href="#galeria">Galería</a><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a>
+    <a href="#nosotros">Nosotros</a><a href="#galeria">Galería</a><a href="#catalogo">Catálogo</a><a href="#proyectos">Proyectos</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
   </div>
 </nav>
 
@@ -154,8 +176,24 @@ footer a{color:#8fa9bf}
   <div class="stat"><b>Bajo mantenimiento</b><span>Sin pintura ni protección anticorrosiva.</span></div>
 </section>
 
+<section id="nosotros" class="sec">
+  <div class="label">01 · Quiénes somos</div>
+  <h2>Fabricamos con polietileno que dura</h2>
+  <div class="nos-grid">
+    <div>
+      <p class="nos-txt">Fabricamos lanchas y elementos náuticos en polietileno de alta densidad (HDPE). Trabajamos para la pesca, el rescate, el transporte marítimo y la industria de la salmonicultura y acuicultura.</p>
+      <p class="nos-txt">Nuestro material no se oxida, resiste el agua salada y los golpes, y requiere muy poco mantenimiento. Cada producto se construye pensando en el trabajo diario en el mar.</p>
+    </div>
+    <div class="nos-val">
+      <div><b>Qué hacemos</b><span>Lanchas, anclas y materiales para salmonicultura y acuicultura.</span></div>
+      <div><b>Para quién</b><span>Pesca, rescate, transporte, centros de cultivo e industria.</span></div>
+      <div><b>Cómo trabajamos</b><span>Cotización directa, asesoría según tu uso y atención por WhatsApp.</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="galeria" class="sec">
-  <div class="label">01 · Galería</div>
+  <div class="label">02 · Galería</div>
   <h2>Nuestros productos en acción</h2>
   <div class="gal" id="gal"></div>
 </section>
@@ -163,7 +201,7 @@ footer a{color:#8fa9bf}
 <section id="catalogo" class="sec alt">
   <div class="head">
     <div>
-      <div class="label">02 · Catálogo</div>
+      <div class="label">03 · Catálogo</div>
       <h2>Elige tu producto</h2>
     </div>
     <div class="chips" id="chips"></div>
@@ -171,8 +209,27 @@ footer a{color:#8fa9bf}
   <div class="grid" id="grid"></div>
 </section>
 
+<section id="proyectos" class="sec" hidden>
+  <div class="label">04 · Clientes y proyectos</div>
+  <h2>Trabajos realizados</h2>
+  <div class="proy-grid" id="proyGrid"></div>
+</section>
+
+<section id="faq" class="sec alt">
+  <div class="label">05 · Preguntas frecuentes</div>
+  <h2>Resolvemos tus dudas</h2>
+  <div class="faq">
+    <details><summary>¿Cuánto demora la fabricación?</summary><p>Depende del producto y de la cantidad. Te entregamos el plazo exacto en la cotización.</p></details>
+    <details><summary>¿Hacen despacho a otras ciudades?</summary><p>Sí. Coordinamos el despacho según el destino y el tamaño del producto. Consúltanos al cotizar.</p></details>
+    <details><summary>¿Qué garantía tienen los productos?</summary><p>Te informamos la garantía vigente de cada producto junto con la cotización.</p></details>
+    <details><summary>¿Qué formas de pago aceptan?</summary><p>Lo acordamos directamente con cada cliente. Escríbenos por WhatsApp o por el formulario y te indicamos las opciones.</p></details>
+    <details><summary>¿El HDPE se oxida con el agua de mar?</summary><p>No se oxida ni se corroe con agua salada. Como todo material, puede verse afectado por el uso intenso y el sol; te indicamos los cuidados de cada producto.</p></details>
+    <details><summary>¿Pueden fabricar un producto a medida?</summary><p>Sí. Cuéntanos qué necesitas y para qué uso, y evaluamos la fabricación a medida.</p></details>
+  </div>
+</section>
+
 <section id="contacto" class="sec contacto">
-  <div class="label">03 · Contacto</div>
+  <div class="label">06 · Contacto</div>
   <h2>Pide tu cotización</h2>
   <form class="ct" id="formC">
     <input name="nombre" required placeholder="Nombre o empresa"/>
@@ -187,6 +244,7 @@ footer a{color:#8fa9bf}
     <a class="btn-wa" href="https://wa.me/56945852433?text=Hola,%20quiero%20cotizar%20un%20producto%20de%20Lanchas%20HDP" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     <a class="btn-bm" href="https://www.serviciosmaritimosbordemar.cl/" target="_blank" rel="noopener">Servicios Marítimos Bordemar · Sitio web</a>
   </div>
+  <div class="ctc-info" id="ctcInfo"></div>
 </section>
 
 <!-- ADMINISTRACIÓN: oculta para visitantes; se abre con #admin -->
@@ -255,6 +313,15 @@ footer a{color:#8fa9bf}
           <button class="btn p sm" type="submit" style="justify-self:start">Subir fotos</button>
           <div class="msg" id="msgG"></div>
         </form>
+        <form class="fl" id="fProy">
+          <h3>Nuevo cliente o proyecto</h3>
+          <label>Cliente o empresa<input name="cliente" placeholder="Ej: Nombre de la empresa"/></label>
+          <label>Título del trabajo *<input name="titulo" required placeholder="Ej: Entrega de 10 lanchas de rescate"/></label>
+          <label>Descripción<textarea name="desc" rows="3" placeholder="Qué se fabricó y para qué uso"></textarea></label>
+          <label>Foto del trabajo<input name="foto" type="file" accept="image/*"/></label>
+          <button class="btn p sm" type="submit" style="justify-self:start">Publicar proyecto</button>
+          <div class="msg" id="msgY"></div>
+        </form>
       </div>
     </div>
 
@@ -263,6 +330,8 @@ footer a{color:#8fa9bf}
       <div id="adminProd"></div>
       <h4>Fotos de la galería</h4>
       <div id="adminMed"></div>
+      <h4>Clientes y proyectos</h4>
+      <div id="adminProy"></div>
       <h4>Solicitudes de cotización</h4>
       <div id="adminCot"></div>
     </div>
@@ -314,6 +383,9 @@ const sb = configurado && window.supabase ? window.supabase.createClient(SUPABAS
 
 const CATS = ['Lanchas','Anclas','Salmonicultura','Acuicultura','Otros'];
 
+/* Datos de contacto: si se dejan vacíos, no se muestran */
+const CONTACTO = {email: '', ciudad: '', horario: ''};
+
 /* Etiquetas de los campos según la categoría (las columnas de la base de datos son las mismas) */
 const ETQ_LANCHA = {a:'Eslora', b:'Motor sugerido', c:'Capacidad', d:'Peso aprox.', ph:['Ej: 6,0 m','Ej: 60 HP','Ej: 6 personas','Ej: 520 kg']};
 const ETQ_OTRO = {a:'Medidas', b:'Material o tipo', c:'Capacidad / uso', d:'Peso aprox.', ph:['Ej: 1,2 m','Ej: HDPE de alta densidad','Ej: 500 kg de carga','Ej: 12 kg']};
@@ -323,6 +395,7 @@ const etq = p => esLancha(p) ? ETQ_LANCHA : ETQ_OTRO;
 const dato = (p, campo, u) => (esLancha(p) && u) ? unidad(p[campo], u) : (p[campo] || '');
 let productos = [];
 let medios = [];
+let proyectos = [];
 let filtro = 'Todos';
 
 const urlFoto = path => (sb && path) ? sb.storage.from('fotos').getPublicUrl(path).data.publicUrl : '';
@@ -437,6 +510,34 @@ function renderAll() {
   renderChips();
   renderCatalogo();
   renderAdmin();
+  renderProyectos();
+  renderContacto();
+}
+
+/* Clientes y proyectos: la sección se oculta si no hay proyectos */
+function renderProyectos() {
+  $('#proyectos').hidden = proyectos.length === 0;
+  $('#proyGrid').innerHTML = proyectos.map(p => `
+    <article class="pcard">
+      <div class="pimg">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.titulo)}" loading="lazy"/>` : ''}</div>
+      <div class="pbody">
+        <span class="tag">${esc(p.cliente || 'Proyecto')}</span>
+        <h3>${esc(p.titulo)}</h3>
+        <p>${esc(p.descripcion)}</p>
+      </div>
+    </article>`).join('');
+  $('#adminProy').innerHTML = proyectos.map(p => `
+    <div class="arow"><span>${esc(p.cliente ? p.cliente + ' · ' : '')}${esc(p.titulo)}</span><button class="btn s sm" data-del-y="${esc(p.id)}">Quitar</button></div>`).join('')
+    || '<p class="empty">No hay proyectos cargados.</p>';
+}
+
+function renderContacto() {
+  const items = [
+    CONTACTO.ciudad && `<div><b>Ciudad:</b> ${esc(CONTACTO.ciudad)}</div>`,
+    CONTACTO.horario && `<div><b>Horario:</b> ${esc(CONTACTO.horario)}</div>`,
+    CONTACTO.email && `<div><b>Correo:</b> <a href="mailto:${esc(CONTACTO.email)}">${esc(CONTACTO.email)}</a></div>`
+  ].filter(Boolean);
+  $('#ctcInfo').innerHTML = items.join('');
 }
 
 /* ====== DATOS (Supabase) ====== */
@@ -455,7 +556,18 @@ async function cargarTodo() {
   medios = m.data.map(x => ({
     id: x.id, titulo: x.titulo || 'Foto', fotoPath: x.foto_path, url: urlFoto(x.foto_path)
   }));
+  await cargarProyectos();
   renderAll();
+}
+
+/* Si la tabla proyectos aún no existe, el resto de la página sigue funcionando */
+async function cargarProyectos() {
+  const { data, error } = await sb.from('proyectos').select('*').order('created_at', {ascending: false});
+  if (error) { proyectos = []; return; }
+  proyectos = data.map(x => ({
+    id: x.id, cliente: x.cliente || '', titulo: x.titulo || '', descripcion: x.descripcion || '',
+    fotoPath: x.foto_path, foto: urlFoto(x.foto_path)
+  }));
 }
 
 async function subirFoto(carpeta, file) {
@@ -577,6 +689,29 @@ $('#fGal').addEventListener('submit', async e => {
   }
 });
 
+/* Panel: publicar cliente o proyecto */
+$('#fProy').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, el = f.elements, v = n => el[n].value.trim();
+  const btn = f.querySelector('button'); btn.disabled = true;
+  try {
+    let fotoPath = null;
+    const file = el.foto.files[0];
+    if (file) fotoPath = await subirFoto('proyectos', file);
+    const { error } = await sb.from('proyectos').insert({
+      cliente: v('cliente'), titulo: v('titulo'), descripcion: v('desc'), foto_path: fotoPath
+    });
+    if (error) throw error;
+    f.reset();
+    await cargarTodo();
+    msg('#msgY', '¡Listo! El proyecto ya aparece en la página.');
+  } catch (err) {
+    msg('#msgY', 'No se pudo guardar: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 /* Contacto: guarda la solicitud en Supabase */
 $('#formC').addEventListener('submit', async e => {
   e.preventDefault();
@@ -615,6 +750,11 @@ document.addEventListener('click', async e => {
   if (dp) {
     const p = productos.find(x => x.id === dp.dataset.delP);
     return borrar('lanchas', dp.dataset.delP, p?.fotoPath);
+  }
+  const dy = t.closest('[data-del-y]');
+  if (dy) {
+    const y = proyectos.find(x => x.id === dy.dataset.delY);
+    return borrar('proyectos', dy.dataset.delY, y?.fotoPath);
   }
   const dm = t.closest('[data-del-m]');
   if (dm) {
