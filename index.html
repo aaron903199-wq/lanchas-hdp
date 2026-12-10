@@ -4,6 +4,16 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>LANCHAS HDP Y OTROS ELEMENTOS · Galería y catálogo</title>
+<meta name="description" content="Lanchas de HDPE, anclas y materiales para salmonicultura y acuicultura. Mira el catálogo y cotiza por WhatsApp."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Lanchas HDP y otros elementos"/>
+<meta property="og:title" content="LANCHAS HDP Y OTROS ELEMENTOS"/>
+<meta property="og:description" content="Lanchas de HDPE, anclas y materiales para salmonicultura y acuicultura. Mira el catálogo y cotiza por WhatsApp."/>
+<meta property="og:url" content="https://lanchas-hdp.netlify.app/"/>
+<meta property="og:image" content="https://lanchas-hdp.netlify.app/og.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <style>
 :root{--deep:#06213a;--sea:#0b4a78;--teal:#19c3c7;--sun:#ffb547;--ink:#0a1a2a;--mut:#5d7388;--line:#d5e4f0;--bg:#f3f9fd;--red:#b3261e}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,6 +37,7 @@ h3{font-weight:900}
 .btn.sm{padding:10px 16px;font-size:14px}
 .btn:hover{filter:brightness(1.07)}
 .btn:disabled{opacity:.6;cursor:wait}
+.btn.ln{background:transparent;color:var(--sea);border:1px solid var(--sea)}
 .empty{color:var(--mut);margin-top:24px}
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:14px;background:linear-gradient(#e6f3fb,#c9e3f3);padding:10px}
 
@@ -490,9 +501,67 @@ function abrirFicha(id) {
       <dt>${etq(p).d}</dt><dd>${esc(dato(p, 'peso', 'kg') || 'Consultar')}</dd>
     </dl>
     <div class="precio big">${p.precio ? money(p.precio) : 'Consultar'}</div>
-    <div class="mact"><button class="btn p" data-cot="${esc(p.id)}">Pedir cotización</button> <a class="btn-wa" style="margin-left:10px" href="${esc(waProducto(p))}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+    <div class="mact"><button class="btn p" data-cot="${esc(p.id)}">Pedir cotización</button> <a class="btn-wa" style="margin-left:10px" href="${esc(waProducto(p))}" target="_blank" rel="noopener">Consultar por WhatsApp</a> <button class="btn ln" style="margin-top:10px" data-pdf="${esc(p.id)}">Descargar ficha PDF</button></div>
     `;
   abrirModal('ficha');
+}
+
+/* Ficha técnica en PDF: abre una hoja con formato y lanza el diálogo para guardar como PDF */
+function descargarFicha(id) {
+  const p = productos.find(x => x.id === id); if (!p) return;
+  const w = window.open('', '_blank');
+  if (!w) return toast('Permite las ventanas emergentes para descargar la ficha');
+  const filas = [
+    [etq(p).a, dato(p, 'eslora', 'm')],
+    [etq(p).b, p.motor],
+    [etq(p).c, dato(p, 'capacidad', 'personas')],
+    [etq(p).d, dato(p, 'peso', 'kg')]
+  ].filter(([, v]) => v);
+  const pie = [
+    'WhatsApp: +56 9 4585 2433',
+    CONTACTO.email && `Correo: ${CONTACTO.email}`,
+    CONTACTO.ciudad && `Ciudad: ${CONTACTO.ciudad}`,
+    `Web: ${location.origin}`
+  ].filter(Boolean).map(esc).join(' · ');
+  w.document.write(`<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/>
+<title>Ficha técnica · ${esc(p.nombre)}</title>
+<style>
+@page{size:A4;margin:14mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#0a1a2a;margin:0 auto;padding:24px;max-width:780px}
+.top{background:#06213a;color:#fff;padding:18px 22px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top b{letter-spacing:.08em;font-size:18px}
+.top b span{color:#19c3c7}
+.top small{color:#bcd6ea;font-size:12px}
+h1{font-size:34px;font-weight:900;margin-top:22px;line-height:1.1}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#0b4a78;background:#e0f2fb;padding:5px 10px;border-radius:999px;margin-top:10px}
+.foto{margin-top:18px;height:300px;border-radius:14px;overflow:hidden;background:#dfeef8}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.desc{color:#5d7388;line-height:1.6;margin-top:18px;white-space:pre-line}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #d5e4f0;font-size:15px}
+th{color:#5d7388;font-weight:600;width:40%}
+td{font-weight:700}
+.precio{font-size:30px;font-weight:900;color:#0b4a78;margin-top:22px}
+.nota{font-size:12px;color:#5d7388;margin-top:6px}
+.pie{margin-top:28px;padding-top:14px;border-top:1px solid #d5e4f0;font-size:12px;color:#5d7388}
+.noprint{margin-top:24px;background:#ffb547;color:#1b1300;border:0;padding:12px 20px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+@media print{.noprint{display:none}body{padding:0}}
+</style></head><body>
+<div class="top"><div><b>LANCHAS <span>HDP</span> Y OTROS ELEMENTOS</b><br><small>Ficha técnica</small></div><small>${esc(p.categoria)}</small></div>
+<h1>${esc(p.nombre)}</h1>
+<span class="tag">${esc(p.uso)}</span>
+<div class="foto">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}"/>` : ''}</div>
+${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
+<table>${filas.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+<div class="precio">${p.precio ? money(p.precio) : 'Consultar'}</div>
+<p class="nota">Precio referencial en CLP. Sujeto a cotización según cantidad, equipamiento y despacho.</p>
+<div class="pie">${pie}</div>
+<button class="noprint" onclick="window.print()">Guardar como PDF</button>
+</body></html>`);
+  w.document.close();
+  w.addEventListener('load', () => setTimeout(() => w.print(), 300));
 }
 
 function renderAdmin() {
@@ -761,6 +830,8 @@ document.addEventListener('click', async e => {
     const m = medios.find(x => x.id === dm.dataset.delM);
     return borrar('fotos_galeria', dm.dataset.delM, m?.fotoPath);
   }
+  const pdf = t.closest('[data-pdf]');
+  if (pdf) return descargarFicha(pdf.dataset.pdf);
   const card = t.closest('.card'); if (card) return abrirFicha(card.dataset.id);
 });
 
