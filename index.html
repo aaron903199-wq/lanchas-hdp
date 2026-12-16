@@ -691,7 +691,7 @@ function abrirProyecto(id) {
 
 function renderAdmin() {
   $('#adminProd').innerHTML = productos.map(p => `
-    <div class="arow"><span>${esc(p.nombre)} · ${p.precio ? money(p.precio) : 'Consultar'}</span><button class="btn s sm" data-del-p="${esc(p.id)}">Quitar</button></div>`).join('')
+    <div class="arow"><span>${esc(p.nombre)} · ${p.precio ? money(p.precio) : 'Consultar'}</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="number" min="0" step="1" value="${p.precio || ''}" data-precio-in="${esc(p.id)}" style="width:150px;padding:8px 10px"/><button class="btn p sm" data-save-p="${esc(p.id)}">Guardar precio</button><button class="btn s sm" data-del-p="${esc(p.id)}">Quitar</button></span></div>`).join('')
     || '<p class="empty">No hay lanchas cargadas.</p>';
   $('#adminMed').innerHTML = medios.map(m => `
     <div class="arow"><span>Foto · ${esc(m.titulo)}</span><button class="btn s sm" data-del-m="${esc(m.id)}">Quitar</button></div>`).join('')
@@ -975,6 +975,16 @@ document.addEventListener('click', async e => {
   }
   const gi = t.closest('[data-lb]');
   if (gi) { $('#lbImg').src = gi.dataset.lb; abrirModal('lb'); return; }
+  const sp = t.closest('[data-save-p]');
+  if (sp) {
+    const inp = document.querySelector('[data-precio-in="' + sp.dataset.saveP + '"]');
+    const nuevoPrecio = Number(inp?.value) || 0;
+    const { error } = await sb.from('lanchas').update({ precio: nuevoPrecio }).eq('id', sp.dataset.saveP);
+    if (error) return toast('No se pudo guardar el precio: ' + error.message);
+    await cargarTodo();
+    toast('Precio actualizado');
+    return;
+  }
   const dp = t.closest('[data-del-p]');
   if (dp) {
     const p = productos.find(x => x.id === dp.dataset.delP);
