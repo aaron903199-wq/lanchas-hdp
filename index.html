@@ -140,6 +140,11 @@ footer a{color:#8fa9bf}
 .mx{position:absolute;top:10px;right:16px;background:none;border:0;font-size:30px;cursor:pointer;color:var(--ink);z-index:2}
 .fimg{background:#dfeef8;border-radius:14px;height:300px;overflow:hidden;margin-bottom:18px}
 .fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 18px}
+.thumbs button{width:64px;height:48px;border:2px solid transparent;border-radius:8px;padding:0;overflow:hidden;cursor:pointer;background:#dfeef8}
+.thumbs button.on{border-color:var(--sea)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard{cursor:pointer}
 .sheet h3{font-size:32px;margin:12px 0 8px}
 .desc{color:var(--mut);line-height:1.6;white-space:pre-line}
 .sheet dl{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
@@ -218,6 +223,7 @@ footer a{color:#8fa9bf}
     <div class="chips" id="chips"></div>
   </div>
   <div class="grid" id="grid"></div>
+  <div style="margin-top:36px"><button class="btn p" id="btnCatPdf" type="button">Descargar catálogo completo en PDF</button></div>
 </section>
 
 <section id="proyectos" class="sec" hidden>
@@ -312,6 +318,7 @@ footer a{color:#8fa9bf}
         <label>Foto del producto
           <input name="foto" type="file" accept="image/*"/>
         </label>
+        <label>Fotos adicionales (opcional, puedes elegir varias)<input name="fotosx" type="file" accept="image/*" multiple/></label>
         <button class="btn p sm" type="submit" style="justify-self:start">Agregar al catálogo</button>
         <div class="msg" id="msgP"></div>
       </form>
@@ -329,13 +336,20 @@ footer a{color:#8fa9bf}
           <label>Cliente o empresa<input name="cliente" placeholder="Ej: Nombre de la empresa"/></label>
           <label>Título del trabajo *<input name="titulo" required placeholder="Ej: Entrega de 10 lanchas de rescate"/></label>
           <label>Descripción<textarea name="desc" rows="3" placeholder="Qué se fabricó y para qué uso"></textarea></label>
-          <label>Foto del trabajo<input name="foto" type="file" accept="image/*"/></label>
+          <label>Fotos del trabajo (puedes elegir varias)<input name="foto" type="file" accept="image/*" multiple/></label>
           <button class="btn p sm" type="submit" style="justify-self:start">Publicar proyecto</button>
           <div class="msg" id="msgY"></div>
         </form>
       </div>
     </div>
 
+    <form class="fl" id="fExtra" style="max-width:680px;margin-top:24px">
+      <h3>Agregar fotos a un producto o proyecto ya cargado</h3>
+      <label>Elige el producto o proyecto<select name="ref" id="selRef"></select></label>
+      <label>Fotos *<input name="fotos" type="file" accept="image/*" multiple required/></label>
+      <button class="btn p sm" type="submit" style="justify-self:start">Agregar fotos</button>
+      <div class="msg" id="msgE"></div>
+    </form>
     <div class="alist">
       <h4>Productos cargados</h4>
       <div id="adminProd"></div>
@@ -490,7 +504,8 @@ const waProducto = p => `https://wa.me/56945852433?text=${encodeURIComponent(`Ho
 function abrirFicha(id) {
   const p = productos.find(x => x.id === id); if (!p) return;
   $('#fichaBody').innerHTML = `
-    <div class="fimg">${imgOrPh(p.foto, p.nombre)}</div>
+    <div class="fimg" id="fimgMain">${imgOrPh(p.foto, p.nombre)}</div>
+    ${thumbsHtml(fotosDe(p))}
     <span class="tag">${esc(p.uso)}</span>
     <h3>${esc(p.nombre)}</h3>
     <p class="desc">${esc(p.desc)}</p>
@@ -504,6 +519,74 @@ function abrirFicha(id) {
     <div class="mact"><button class="btn p" data-cot="${esc(p.id)}">Pedir cotización</button> <a class="btn-wa" style="margin-left:10px" href="${esc(waProducto(p))}" target="_blank" rel="noopener">Consultar por WhatsApp</a> <button class="btn ln" style="margin-top:10px" data-pdf="${esc(p.id)}">Descargar ficha PDF</button></div>
     `;
   abrirModal('ficha');
+}
+
+/* Catálogo completo en PDF: todas las categorías en una sola hoja para guardar como PDF */
+function descargarCatalogo() {
+  if (!productos.length) return toast('Aún no hay productos para el catálogo');
+  const w = window.open('', '_blank');
+  if (!w) return toast('Permite las ventanas emergentes para descargar el catálogo');
+  const specs = p => [
+    [etq(p).a, dato(p, 'eslora', 'm')],
+    [etq(p).b, p.motor],
+    [etq(p).c, dato(p, 'capacidad', 'personas')],
+    [etq(p).d, dato(p, 'peso', 'kg')]
+  ].filter(([, v]) => v).map(([k, v]) => `<li><span>${esc(k)}:</span> ${esc(v)}</li>`).join('');
+  const secciones = CATS.map(cat => {
+    const items = productos.filter(p => p.categoria === cat);
+    if (!items.length) return '';
+    return `<h2>${esc(cat)}</h2><div class="grid">${items.map(p => `
+      <article class="item">
+        <div class="foto">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}"/>` : ''}</div>
+        <div class="info">
+          <span class="tag">${esc(p.uso)}</span>
+          <h3>${esc(p.nombre)}</h3>
+          <ul>${specs(p)}</ul>
+          <div class="precio">${p.precio ? money(p.precio) : 'Consultar'}</div>
+        </div>
+      </article>`).join('')}</div>`;
+  }).join('');
+  const pie = [
+    'WhatsApp: +56 9 4585 2433',
+    CONTACTO.email && `Correo: ${CONTACTO.email}`,
+    CONTACTO.ciudad && `Ciudad: ${CONTACTO.ciudad}`,
+    `Web: ${location.origin}`
+  ].filter(Boolean).map(esc).join(' · ');
+  w.document.write(`<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/>
+<title>Catálogo · Lanchas HDP y otros elementos</title>
+<style>
+@page{size:A4;margin:14mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#0a1a2a;margin:0 auto;padding:24px;max-width:800px}
+.top{background:#06213a;color:#fff;padding:20px 24px;border-radius:12px}
+.top b{letter-spacing:.08em;font-size:20px}
+.top b span{color:#19c3c7}
+.top small{display:block;color:#bcd6ea;font-size:12px;margin-top:6px}
+h2{font-size:22px;font-weight:900;color:#0b4a78;margin:26px 0 10px;border-bottom:2px solid #ffb547;padding-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{border:1px solid #d5e4f0;border-radius:12px;overflow:hidden;break-inside:avoid;display:flex;flex-direction:column}
+.foto{height:150px;background:#dfeef8}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:12px 14px 14px}
+.tag{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#0b4a78;background:#e0f2fb;padding:4px 9px;border-radius:999px}
+h3{font-size:17px;font-weight:900;margin:6px 0 6px}
+ul{list-style:none;font-size:13px;color:#5d7388;line-height:1.7}
+ul span{color:#0a1a2a;font-weight:600}
+.precio{font-size:20px;font-weight:900;color:#0b4a78;margin-top:8px}
+.nota{font-size:12px;color:#5d7388;margin-top:22px}
+.pie{margin-top:18px;padding-top:14px;border-top:1px solid #d5e4f0;font-size:12px;color:#5d7388}
+.noprint{margin-top:24px;background:#ffb547;color:#1b1300;border:0;padding:12px 20px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+@media print{.noprint{display:none}body{padding:0}}
+</style></head><body>
+<div class="top"><b>LANCHAS <span>HDP</span> Y OTROS ELEMENTOS</b><small>Catálogo de productos · ${new Date().toLocaleDateString('es-CL')}</small></div>
+${secciones}
+<p class="nota">Precios referenciales en CLP. Sujetos a cotización según cantidad, equipamiento y despacho.</p>
+<div class="pie">${pie}</div>
+<button class="noprint" onclick="window.print()">Guardar como PDF</button>
+</body></html>`);
+  w.document.close();
+  w.addEventListener('load', () => setTimeout(() => w.print(), 300));
 }
 
 /* Ficha técnica en PDF: abre una hoja con formato y lanza el diálogo para guardar como PDF */
@@ -564,6 +647,42 @@ ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
   w.addEventListener('load', () => setTimeout(() => w.print(), 300));
 }
 
+/* Galería: foto principal + fotos extra de un producto o proyecto */
+const fotosDe = item => [item.foto, ...(item.extras || []).map(x => x.url)].filter(Boolean);
+function thumbsHtml(urls) {
+  if (urls.length < 2) return '';
+  return `<div class="thumbs">${urls.map((u, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-thumb="${esc(u)}" aria-label="Foto ${i + 1}"><img src="${esc(u)}" alt=""/></button>`).join('')}</div>`;
+}
+
+/* Fotos extra (tabla fotos_extra) */
+async function cargarExtras() {
+  const { data, error } = await sb.from('fotos_extra').select('*').order('created_at', {ascending: true});
+  if (error) return;
+  const mapa = x => ({ id: x.id, refId: x.ref_id, fotoPath: x.foto_path, url: urlFoto(x.foto_path) });
+  productos.forEach(p => p.extras = data.filter(x => x.tipo === 'producto' && x.ref_id === p.id).map(mapa));
+  proyectos.forEach(p => p.extras = data.filter(x => x.tipo === 'proyecto' && x.ref_id === p.id).map(mapa));
+}
+async function guardarExtras(tipo, refId, carpeta, files) {
+  for (const file of files) {
+    const path = await subirFoto(carpeta, file);
+    const { error } = await sb.from('fotos_extra').insert({ tipo, ref_id: refId, foto_path: path });
+    if (error) throw error;
+  }
+}
+
+/* Ficha de proyecto con galería */
+function abrirProyecto(id) {
+  const p = proyectos.find(x => x.id === id); if (!p) return;
+  const fotos = fotosDe(p);
+  $('#fichaBody').innerHTML = `
+    <div class="fimg" id="fimgMain">${fotos[0] ? `<img src="${esc(fotos[0])}" alt="${esc(p.titulo)}"/>` : '<div class="ph">Sin foto</div>'}</div>
+    ${thumbsHtml(fotos)}
+    <span class="tag">${esc(p.cliente || 'Proyecto')}</span>
+    <h3>${esc(p.titulo)}</h3>
+    <p class="desc">${esc(p.descripcion)}</p>`;
+  abrirModal('ficha');
+}
+
 function renderAdmin() {
   $('#adminProd').innerHTML = productos.map(p => `
     <div class="arow"><span>${esc(p.nombre)} · ${p.precio ? money(p.precio) : 'Consultar'}</span><button class="btn s sm" data-del-p="${esc(p.id)}">Quitar</button></div>`).join('')
@@ -571,6 +690,10 @@ function renderAdmin() {
   $('#adminMed').innerHTML = medios.map(m => `
     <div class="arow"><span>Foto · ${esc(m.titulo)}</span><button class="btn s sm" data-del-m="${esc(m.id)}">Quitar</button></div>`).join('')
     || '<p class="empty">No hay fotos en la galería.</p>';
+  $('#selRef').innerHTML = [
+    ...productos.map(p => `<option value="producto:${esc(p.id)}">Producto · ${esc(p.nombre)}</option>`),
+    ...proyectos.map(p => `<option value="proyecto:${esc(p.id)}">Proyecto · ${esc(p.titulo)}</option>`)
+  ].join('') || '<option value="">Primero carga un producto o proyecto</option>';
 }
 
 function renderAll() {
@@ -587,7 +710,7 @@ function renderAll() {
 function renderProyectos() {
   $('#proyectos').hidden = proyectos.length === 0;
   $('#proyGrid').innerHTML = proyectos.map(p => `
-    <article class="pcard">
+    <article class="pcard" data-proy="${esc(p.id)}">
       <div class="pimg">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.titulo)}" loading="lazy"/>` : ''}</div>
       <div class="pbody">
         <span class="tag">${esc(p.cliente || 'Proyecto')}</span>
@@ -626,6 +749,7 @@ async function cargarTodo() {
     id: x.id, titulo: x.titulo || 'Foto', fotoPath: x.foto_path, url: urlFoto(x.foto_path)
   }));
   await cargarProyectos();
+  await cargarExtras();
   renderAll();
 }
 
@@ -655,6 +779,14 @@ async function borrar(tabla, id, path) {
   const { error } = await sb.from(tabla).delete().eq('id', id);
   if (error) return toast('No se pudo quitar: ' + error.message);
   if (path) await sb.storage.from('fotos').remove([path]);
+  const tipo = tabla === 'lanchas' ? 'producto' : tabla === 'proyectos' ? 'proyecto' : null;
+  if (tipo) {
+    const { data: ex } = await sb.from('fotos_extra').select('id, foto_path').eq('tipo', tipo).eq('ref_id', id);
+    for (const x of ex || []) {
+      await sb.storage.from('fotos').remove([x.foto_path]);
+      await sb.from('fotos_extra').delete().eq('id', x.id);
+    }
+  }
   await cargarTodo();
   toast('Quitado');
 }
@@ -713,12 +845,13 @@ $('#fProd').addEventListener('submit', async e => {
     let fotoPath = null;
     const file = el.foto.files[0];
     if (file) fotoPath = await subirFoto('lanchas', file);
-    const { error } = await sb.from('lanchas').insert({
+    const { data: nuevo, error } = await sb.from('lanchas').insert({
       categoria: el.categoria.value, nombre: v('nombre'), uso: el.uso.value || el.categoria.value, precio: Number(v('precio')) || 0,
       eslora: v('eslora'), motor: v('motor'), capacidad: v('capacidad'), peso: v('peso'),
       descripcion: v('desc'), foto_path: fotoPath
-    });
+    }).select('id').single();
     if (error) throw error;
+    await guardarExtras('producto', nuevo.id, 'lanchas', [...el.fotosx.files]);
     f.reset();
     await cargarTodo();
     aplicarCampos('Lanchas');
@@ -767,15 +900,35 @@ $('#fProy').addEventListener('submit', async e => {
     let fotoPath = null;
     const file = el.foto.files[0];
     if (file) fotoPath = await subirFoto('proyectos', file);
-    const { error } = await sb.from('proyectos').insert({
+    const { data: nuevo, error } = await sb.from('proyectos').insert({
       cliente: v('cliente'), titulo: v('titulo'), descripcion: v('desc'), foto_path: fotoPath
-    });
+    }).select('id').single();
     if (error) throw error;
+    await guardarExtras('proyecto', nuevo.id, 'proyectos', [...el.foto.files].slice(1));
     f.reset();
     await cargarTodo();
     msg('#msgY', '¡Listo! El proyecto ya aparece en la página.');
   } catch (err) {
     msg('#msgY', 'No se pudo guardar: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Panel: agregar fotos extra a un producto o proyecto ya cargado */
+$('#fExtra').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, el = f.elements;
+  const [tipo, refId] = el.ref.value.split(':');
+  if (!refId) return msg('#msgE', 'Elige un producto o proyecto.');
+  const btn = f.querySelector('button'); btn.disabled = true;
+  try {
+    await guardarExtras(tipo, refId, tipo === 'producto' ? 'lanchas' : 'proyectos', [...el.fotos.files]);
+    f.reset();
+    await cargarTodo();
+    msg('#msgE', 'Fotos agregadas.');
+  } catch (err) {
+    msg('#msgE', 'No se pudieron agregar: ' + (err.message || err));
   } finally {
     btn.disabled = false;
   }
@@ -830,6 +983,15 @@ document.addEventListener('click', async e => {
     const m = medios.find(x => x.id === dm.dataset.delM);
     return borrar('fotos_galeria', dm.dataset.delM, m?.fotoPath);
   }
+  if (t.closest('#btnCatPdf')) return descargarCatalogo();
+  const th = t.closest('[data-thumb]');
+  if (th) {
+    $('#fimgMain').innerHTML = `<img src="${esc(th.dataset.thumb)}" alt=""/>`;
+    th.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === th));
+    return;
+  }
+  const pr = t.closest('[data-proy]');
+  if (pr) return abrirProyecto(pr.dataset.proy);
   const pdf = t.closest('[data-pdf]');
   if (pdf) return descargarFicha(pdf.dataset.pdf);
   const card = t.closest('.card'); if (card) return abrirFicha(card.dataset.id);
