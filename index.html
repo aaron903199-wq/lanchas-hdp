@@ -156,6 +156,15 @@ footer a{color:#8fa9bf}
 .mact{margin-top:22px}
 .note{margin-top:20px;font-size:12px;color:var(--mut)}
 #lbImg{height:88vh;width:auto;max-width:96vw;object-fit:contain;border-radius:12px;display:block}
+/* EDITOR DE LO SUBIDO */
+.sheet label{color:var(--mut);font-size:13px}
+.sheet input,.sheet select,.sheet textarea{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.sheet .msg{color:var(--sea)}
+.ed-h{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--sea);font-weight:800;margin-top:22px}
+.ed-foto{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.ed-foto span{display:flex;align-items:center;gap:10px}
+.ed-foto img{width:56px;height:42px;object-fit:cover;border-radius:6px}
+.btn.ln.sm{padding:9px 14px;font-size:14px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:10px;transition:transform .3s;z-index:80;font-size:14px}
 #toast.show{transform:translate(-50%,0)}
 
@@ -381,6 +390,13 @@ footer a{color:#8fa9bf}
   <div class="sheet" style="background:transparent;padding:0;max-width:96vw">
     <button class="mx" data-close="lb" style="color:#fff" aria-label="Cerrar">×</button>
     <img id="lbImg" alt=""/>
+  </div>
+</div>
+
+<div class="modal" id="editM" role="dialog" aria-modal="true">
+  <div class="sheet" style="max-width:720px">
+    <button class="mx" data-close="editM" aria-label="Cerrar">×</button>
+    <div id="editBody"></div>
   </div>
 </div>
 
@@ -692,10 +708,10 @@ function abrirProyecto(id) {
 
 function renderAdmin() {
   $('#adminProd').innerHTML = productos.map(p => `
-    <div class="arow"><span>${esc(p.nombre)} · ${p.precio ? money(p.precio) : 'Consultar'}</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="number" min="0" step="1" value="${p.precio || ''}" data-precio-in="${esc(p.id)}" style="width:150px;padding:8px 10px"/><button class="btn p sm" data-save-p="${esc(p.id)}">Guardar precio</button><button class="btn s sm" data-del-p="${esc(p.id)}">Quitar</button></span></div>`).join('')
+    <div class="arow"><span>${esc(p.nombre)} · ${p.precio ? money(p.precio) : 'Consultar'}</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="number" min="0" step="1" value="${p.precio || ''}" data-precio-in="${esc(p.id)}" style="width:150px;padding:8px 10px"/><button class="btn p sm" data-save-p="${esc(p.id)}">Guardar precio</button><button class="btn s sm" data-edit-p="${esc(p.id)}">Editar</button><button class="btn s sm" data-del-p="${esc(p.id)}">Quitar</button></span></div>`).join('')
     || '<p class="empty">No hay lanchas cargadas.</p>';
   $('#adminMed').innerHTML = medios.map(m => `
-    <div class="arow"><span>Foto · ${esc(m.titulo)}</span><button class="btn s sm" data-del-m="${esc(m.id)}">Quitar</button></div>`).join('')
+    <div class="arow"><span>Foto · ${esc(m.titulo)}</span><span style="display:flex;gap:8px"><button class="btn s sm" data-edit-m="${esc(m.id)}">Editar título</button><button class="btn s sm" data-del-m="${esc(m.id)}">Quitar</button></span></div>`).join('')
     || '<p class="empty">No hay fotos en la galería.</p>';
   $('#selRef').innerHTML = [
     ...productos.map(p => `<option value="producto:${esc(p.id)}">Producto · ${esc(p.nombre)}</option>`),
@@ -727,7 +743,7 @@ function renderProyectos() {
       </div>
     </article>`).join('');
   $('#adminProy').innerHTML = proyectos.map(p => `
-    <div class="arow"><span>${esc(p.cliente ? p.cliente + ' · ' : '')}${esc(p.titulo)}</span><button class="btn s sm" data-del-y="${esc(p.id)}">Quitar</button></div>`).join('')
+    <div class="arow"><span>${esc(p.cliente ? p.cliente + ' · ' : '')}${esc(p.titulo)}</span><button class="btn s sm" data-edit-y="${esc(p.id)}">Editar</button><button class="btn s sm" data-del-y="${esc(p.id)}">Quitar</button></div>`).join('')
     || '<p class="empty">No hay proyectos cargados.</p>';
 }
 
@@ -807,6 +823,142 @@ async function cargarCotizaciones() {
     : (data.map(c => `
         <div class="arow"><span><b>${esc(c.nombre)}</b> · ${esc(c.email)} · ${esc(c.telefono || '')}<br><small>${esc(c.mensaje || '')}</small></span></div>`).join('')
       || '<p class="empty">Aún no hay solicitudes.</p>');
+}
+
+/* ====== EDITAR LO SUBIDO ====== */
+let editando = null; // {tipo: 'producto' | 'proyecto', id}
+const USOS_EDIT = ['Pesca','Rescate','Transporte','Recreación','Fondeo','Salmonicultura','Acuicultura','Industrial'];
+
+function formProducto(p) {
+  const usos = [...new Set([...USOS_EDIT, p.uso].filter(Boolean))];
+  return `
+    <label>Categoría<select name="categoria">${CATS.map(c => `<option ${c === p.categoria ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+    <label>Nombre *<input name="nombre" required value="${esc(p.nombre)}"/></label>
+    <div class="row2">
+      <label>Uso<select name="uso">${usos.map(u => `<option ${u === p.uso ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
+      <label>Precio de referencia (CLP)<input name="precio" type="number" min="0" step="1" value="${p.precio || ''}"/></label>
+    </div>
+    <div class="row2">
+      <label>Eslora o medidas<input name="eslora" value="${esc(p.eslora)}"/></label>
+      <label>Motor o material<input name="motor" value="${esc(p.motor)}"/></label>
+    </div>
+    <div class="row2">
+      <label>Capacidad o uso<input name="capacidad" value="${esc(p.capacidad)}"/></label>
+      <label>Peso aprox.<input name="peso" value="${esc(p.peso)}"/></label>
+    </div>
+    <label>Descripción<textarea name="desc" rows="4">${esc(p.desc)}</textarea></label>`;
+}
+
+function formProyecto(p) {
+  return `
+    <label>Cliente o empresa<input name="cliente" value="${esc(p.cliente)}"/></label>
+    <label>Título del trabajo *<input name="titulo" required value="${esc(p.titulo)}"/></label>
+    <label>Descripción<textarea name="desc" rows="4">${esc(p.descripcion)}</textarea></label>`;
+}
+
+function abrirEditor(tipo, id) {
+  const p = (tipo === 'producto' ? productos : proyectos).find(x => x.id === id);
+  if (!p) return;
+  editando = {tipo, id};
+  const fotos = [
+    ...(p.fotoPath && p.foto ? [{key: 'main', url: p.foto}] : []),
+    ...(p.extras || []).map(x => ({key: x.id, url: x.url}))
+  ];
+  const fotosHtml = fotos.length
+    ? fotos.map(f => `<div class="ed-foto"><span><img src="${esc(f.url)}" alt=""/>${f.key === 'main' ? 'Principal' : 'Adicional'}</span><button type="button" class="btn ln sm" data-ed-foto="${esc(f.key)}">Quitar</button></div>`).join('')
+    : '<p class="note">Este elemento aún no tiene fotos.</p>';
+  $('#editBody').innerHTML = `
+    <div class="ed-h" style="margin-top:0">Editar ${tipo === 'producto' ? 'producto' : 'proyecto'}</div>
+    <h3>${esc(p.nombre || p.titulo)}</h3>
+    <form id="fEdit" style="display:grid;gap:12px;margin-top:14px">
+      ${tipo === 'producto' ? formProducto(p) : formProyecto(p)}
+      <label>Agregar fotos<input name="nuevas" type="file" accept="image/*" multiple/></label>
+      <button class="btn p sm" type="submit" style="justify-self:start">Guardar cambios</button>
+      <div class="msg" id="msgEd"></div>
+    </form>
+    <div class="ed-h">Fotos actuales</div>
+    ${fotosHtml}`;
+  $('#fEdit').addEventListener('submit', guardarEdicion);
+  abrirModal('editM');
+}
+
+async function guardarEdicion(e) {
+  e.preventDefault();
+  if (!editando) return;
+  const f = e.target, el = f.elements;
+  const v = n => (el[n]?.value || '').trim();
+  const { tipo, id } = editando;
+  const esProd = tipo === 'producto';
+  const tabla = esProd ? 'lanchas' : 'proyectos';
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  try {
+    const datos = esProd ? {
+      categoria: el.categoria.value, nombre: v('nombre'), uso: el.uso.value || el.categoria.value,
+      precio: Number(v('precio')) || 0, eslora: v('eslora'), motor: v('motor'),
+      capacidad: v('capacidad'), peso: v('peso'), descripcion: v('desc')
+    } : { cliente: v('cliente'), titulo: v('titulo'), descripcion: v('desc') };
+    const res = await sb.from(tabla).update(datos).eq('id', id);
+    if (res.error) throw res.error;
+    let nuevas = [...el.nuevas.files];
+    if (nuevas.length) {
+      const p = (esProd ? productos : proyectos).find(x => x.id === id);
+      if (!p?.fotoPath) {
+        const path = await subirFoto(tabla, nuevas[0]);
+        const r = await sb.from(tabla).update({ foto_path: path }).eq('id', id);
+        if (r.error) throw r.error;
+        nuevas = nuevas.slice(1);
+      }
+      await guardarExtras(tipo, id, tabla, nuevas);
+    }
+    await cargarTodo();
+    abrirEditor(tipo, id);
+    toast('Cambios guardados');
+  } catch (err) {
+    msg('#msgEd', 'No se pudieron guardar: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* Quita una foto. Si es la principal, la primera adicional pasa a ser la principal */
+async function quitarFoto(key) {
+  if (!editando) return;
+  if (!confirm('¿Quitar esta foto? No se puede deshacer.')) return;
+  const { tipo, id } = editando;
+  const tabla = tipo === 'producto' ? 'lanchas' : 'proyectos';
+  const p = (tipo === 'producto' ? productos : proyectos).find(x => x.id === id);
+  if (!p) return;
+  try {
+    if (key === 'main') {
+      const extra = (p.extras || [])[0];
+      const viejo = p.fotoPath;
+      const res = await sb.from(tabla).update({ foto_path: extra ? extra.fotoPath : null }).eq('id', id);
+      if (res.error) throw res.error;
+      if (extra) await sb.from('fotos_extra').delete().eq('id', extra.id);
+      if (viejo) await sb.storage.from('fotos').remove([viejo]);
+    } else {
+      const x = (p.extras || []).find(e => e.id === key);
+      const res = await sb.from('fotos_extra').delete().eq('id', key);
+      if (res.error) throw res.error;
+      if (x) await sb.storage.from('fotos').remove([x.fotoPath]);
+    }
+    await cargarTodo();
+    abrirEditor(tipo, id);
+    toast('Foto quitada');
+  } catch (err) {
+    toast('No se pudo quitar: ' + (err.message || err));
+  }
+}
+
+/* Cambia el título de una foto de la galería */
+async function editarTituloFoto(id) {
+  const m = medios.find(x => x.id === id); if (!m) return;
+  const nuevo = prompt('Nuevo título para la foto:', m.titulo);
+  if (nuevo === null) return;
+  const { error } = await sb.from('fotos_galeria').update({ titulo: nuevo.trim() || m.titulo }).eq('id', id);
+  if (error) return toast('No se pudo guardar: ' + error.message);
+  await cargarTodo();
+  toast('Título actualizado');
 }
 
 /* ====== SESIÓN DE ADMINISTRADOR ====== */
@@ -986,6 +1138,10 @@ document.addEventListener('click', async e => {
     toast('Precio actualizado');
     return;
   }
+  const ep = t.closest('[data-edit-p]'); if (ep) return abrirEditor('producto', ep.dataset.editP);
+  const ey = t.closest('[data-edit-y]'); if (ey) return abrirEditor('proyecto', ey.dataset.editY);
+  const em = t.closest('[data-edit-m]'); if (em) return editarTituloFoto(em.dataset.editM);
+  const ef = t.closest('[data-ed-foto]'); if (ef) return quitarFoto(ef.dataset.edFoto);
   const dp = t.closest('[data-del-p]');
   if (dp) {
     const p = productos.find(x => x.id === dp.dataset.delP);
@@ -1018,7 +1174,7 @@ document.addEventListener('click', async e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') ['ficha','lb'].forEach(cerrarModal);
+  if (e.key === 'Escape') ['ficha','lb','editM'].forEach(cerrarModal);
   if (e.key === 'Enter' && e.target.classList?.contains('card')) abrirFicha(e.target.dataset.id);
 });
 
